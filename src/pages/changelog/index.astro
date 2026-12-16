@@ -1,0 +1,54 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const title = '机场资料变动记录 - 机场主';
+const description = '记录机场主收录品牌的套餐价格变动、流量调整、优惠码更新与数据纠错日志。';
+
+const records = [
+  {
+    date: '2026-12-15',
+    type: '首次建档与全量核对',
+    detail: '完成 30 家机场品牌与 41 款套餐建档，统一月付、年付与一次性计费口径；明确快狸 kl888 周期套餐 8 折参考价与一次性/定制套餐核对提示；补充暮光加速年付轻量 ¥109/年（70 GB/月，1x 倍率，IPLC 线路）参数。',
+  },
+];
+---
+
+<BaseLayout title={title} description={description} canonicalPath="/changelog/">
+  <section class="surface-obsidian page-hero">
+    <div class="container-main">
+      <nav class="breadcrumb"><a href="/">首页</a><span>/</span><span>资料变动记录</span></nav>
+      <span class="section-num">真实更新日志</span>
+      <h1 class="page-h1">机场资料变动记录</h1>
+      <p class="page-lead">本栏目仅记录真实发生的价格、流量、优惠码与品牌资料变更，不虚构历史记录。</p>
+    </div>
+  </section>
+
+  <section class="surface-ivory section-band">
+    <div class="container-main">
+      <div class="log-list">
+        {records.map((r) => (
+          <article class="log-item">
+            <div class="log-date tabular-nums">{r.date}</div>
+            <div>
+              <h2>{r.type}</h2>
+              <p>{r.detail}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero { padding-block: 44px 48px; border-bottom: 1px solid var(--border-dark); }
+  .breadcrumb { display: flex; gap: 8px; font-size: 0.84rem; color: var(--ink-on-dark-muted); margin-bottom: 16px; }
+  .page-h1 { margin: 4px 0 12px; font-size: clamp(1.8rem, 3vw, 2.4rem); color: var(--bg-ivory); }
+  .page-lead { margin: 0; color: var(--ink-on-dark-muted); }
+  .log-list { display: grid; gap: 16px; }
+  .log-item { display: grid; grid-template-columns: 140px 1fr; gap: 20px; padding: 22px; background: #fff; border: 1px solid var(--border-light); border-radius: var(--radius-sm); }
+  .log-date { font-family: var(--font-mono); color: var(--gold-bronze); font-weight: 600; }
+  .log-item h2 { margin: 0 0 6px; font-size: 1.12rem; }
+  .log-item p { margin: 0; color: var(--ink-muted); line-height: 1.7; }
+  @media (max-width: 640px) { .log-item { grid-template-columns: 1fr; gap: 8px; } }
+</style>

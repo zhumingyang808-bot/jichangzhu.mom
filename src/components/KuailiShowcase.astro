@@ -1,0 +1,448 @@
+---
+import { getBrandById, formatCostPerGb } from '../data/brands';
+import BrandMark from './BrandMark.astro';
+import Icon from './Icon.astro';
+
+const kuaili = getBrandById('kuaili')!;
+const fourPlans = [
+  {
+    plan: kuaili.plans.find((p) => p.id === 'kuaili-xiaoli')!,
+    fitLabel: '适合日常办公',
+  },
+  {
+    plan: kuaili.plans.find((p) => p.id === 'kuaili-lingli')!,
+    fitLabel: '适合高频多设备',
+  },
+  {
+    plan: kuaili.plans.find((p) => p.id === 'kuaili-senli')!,
+    fitLabel: '适合长期轻量使用',
+  },
+  {
+    plan: kuaili.plans.find((p) => p.id === 'kuaili-liwang-100')!,
+    fitLabel: '适合低频备用',
+  },
+];
+---
+
+<section class="kuaili-section surface-deep section-band" id="kuaili-flagship">
+  <div class="container-main">
+    <div class="kuaili-frame">
+      <div class="kuaili-header">
+        <div>
+          <span class="section-num">TOP 01 · 旗舰推荐</span>
+          <h2 class="section-title">快狸机场怎么样？四款套餐怎么选</h2>
+          <p class="kuaili-lead">
+            当前月付入门为 22 元 150GB 小狸套餐（使用优惠码 kl888 8 折参考价 17.60 元/月）。若每月用量较低或仅需备用，可对比森狸年付（折合 10 元/月）与狸王一次性流量包的长期成本。
+          </p>
+        </div>
+        <div class="kuaili-nameplate">
+          <span>VLESS 协议 · IEPL / IPLC 专线 · 不限设备</span>
+        </div>
+      </div>
+
+      <div class="kuaili-grid">
+        <div class="kuaili-info">
+          <div class="kuaili-brand-row">
+            <BrandMark brandId="kuaili" monogram={kuaili.monogram} tone="gold" size="lg" />
+            <div>
+              <div class="kuaili-name">{kuaili.name}</div>
+              <div class="kuaili-pos">{kuaili.positioning}</div>
+            </div>
+          </div>
+
+          <div class="kuaili-cost-callout">
+            <strong>核心套餐成本对照（按对应周期总流量核算）</strong>
+            <p>
+              小狸原价 ¥22/月含 150 GB（约 ¥0.147/GB），使用优惠码 <code>kl888</code> 8 折参考价 ¥17.60/月（约 ¥0.117/GB）；森狸年付 ¥120/年按每 30 天刷新 66 GB 计全年 12 个周期共 792 GB（约 ¥0.152/GB，8 折 ¥96/年约 ¥0.121/GB）。
+            </p>
+          </div>
+
+          <dl class="kuaili-specs">
+            <div>
+              <dt>核心线路</dt>
+              <dd>{kuaili.lineSummary}</dd>
+            </div>
+            <div>
+              <dt>节点覆盖</dt>
+              <dd>{kuaili.nodeCoverage}</dd>
+            </div>
+            <div>
+              <dt>设备限制</dt>
+              <dd>{kuaili.devicePolicy}</dd>
+            </div>
+            <div>
+              <dt>流量倍率</dt>
+              <dd>{kuaili.multiplierPolicy}</dd>
+            </div>
+          </dl>
+
+          <div class="kuaili-notes">
+            <div class="notes-title">购买前核对事项</div>
+            <ul>
+              {kuaili.purchaseNotes.map((note) => (
+                <li>{note}</li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="kuaili-actions">
+            <button type="button" class="coupon-copy-btn" data-copy-coupon="kl888">
+              <Icon name="copy" size={16} />
+              <span>优惠码：<strong>kl888</strong></span>
+              <span class="copy-feedback" aria-live="polite">复制</span>
+            </button>
+            <a
+              href={kuaili.affUrl}
+              target="_blank"
+              rel="sponsored noopener noreferrer"
+              class="btn-gold"
+            >
+              <span>前往快狸官网</span>
+              <Icon name="external" size={16} />
+            </a>
+            <a href="/articles/kuaili-review/" class="btn-outline-gold">
+              <span>阅读完整评测</span>
+              <Icon name="arrow-right" size={16} />
+            </a>
+          </div>
+        </div>
+
+        <div class="kuaili-plans">
+          {fourPlans.map(({ plan, fitLabel }) => {
+            const costStr = formatCostPerGb(
+              plan.price,
+              plan.trafficGb,
+              plan.cycle,
+              plan.cycle !== 'one_time' && plan.cycle !== 'custom'
+            );
+            return (
+              <article class={`kl-plan ${plan.featured ? 'is-featured' : ''}`}>
+                <div class="kl-plan-top">
+                  <div>
+                    <div class="kl-plan-name">
+                      {plan.name}
+                      <span class={`kl-badge ${plan.featured ? 'is-gold' : ''}`}>{fitLabel}</span>
+                    </div>
+                    <div class="kl-plan-cycle">{plan.cycleLabel} · {plan.lineType}</div>
+                  </div>
+                  <div class="kl-plan-price tabular-nums">
+                    <span class="price-main">{plan.priceDisplay}</span>
+                    {plan.discountedPriceDisplay && (
+                      <span class="price-discount">{plan.discountNote} {plan.discountedPriceDisplay}</span>
+                    )}
+                    {plan.monthlyEquivalentDisplay && (
+                      <span class="price-equiv">{plan.monthlyEquivalentDisplay}</span>
+                    )}
+                  </div>
+                </div>
+
+                <div class="kl-plan-meta tabular-nums">
+                  <span>流量：{plan.trafficDisplay}</span>
+                  <span>每 GB 约 {costStr.replace('/GB', '').replace('¥', '')} 元</span>
+                  <span>{plan.resetRule}</span>
+                </div>
+
+                {plan.caution && <p class="kl-plan-caution">{plan.caution}</p>}
+              </article>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-copy-coupon]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const code = btn.getAttribute('data-copy-coupon') || '';
+      const fb = btn.querySelector('.copy-feedback');
+      try {
+        await navigator.clipboard.writeText(code);
+        if (fb) fb.textContent = '已复制';
+      } catch {
+        if (fb) fb.textContent = code;
+      }
+      window.setTimeout(() => {
+        if (fb) fb.textContent = '复制';
+      }, 2200);
+    });
+  });
+</script>
+
+<style>
+  .kuaili-frame {
+    padding: clamp(22px, 3.5vw, 40px);
+    border-radius: var(--radius-md);
+    background: linear-gradient(155deg, #17171a 0%, #0d0d0f 100%);
+    border: 1px solid var(--border-gold-strong);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  }
+
+  .kuaili-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 14px;
+    padding-bottom: 22px;
+    margin-bottom: 28px;
+    border-bottom: 1px solid var(--border-dark);
+  }
+
+  .kuaili-lead {
+    margin: 10px 0 0;
+    font-size: 0.96rem;
+    color: var(--ink-on-dark-muted);
+    max-width: 680px;
+    line-height: 1.7;
+  }
+
+  .kuaili-nameplate {
+    padding: 7px 14px;
+    border-radius: var(--radius-xs);
+    border: 1px solid var(--border-gold-subtle);
+    background: rgba(209, 173, 114, 0.06);
+    font-size: 0.82rem;
+    color: var(--gold-highlight);
+  }
+
+  .kuaili-grid {
+    display: grid;
+    grid-template-columns: 1.02fr 0.98fr;
+    gap: 32px;
+    align-items: start;
+  }
+
+  .kuaili-brand-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+
+  .kuaili-name {
+    font-size: 1.42rem;
+    font-weight: 600;
+    color: var(--bg-ivory);
+  }
+
+  .kuaili-pos {
+    font-size: 0.9rem;
+    color: var(--ink-on-dark-muted);
+    margin-top: 2px;
+  }
+
+  .kuaili-cost-callout {
+    margin-bottom: 18px;
+    padding: 14px 16px;
+    border-radius: var(--radius-sm);
+    background: rgba(214, 180, 119, 0.09);
+    border: 1px solid rgba(214, 180, 119, 0.36);
+  }
+
+  .kuaili-cost-callout strong {
+    color: var(--gold-highlight);
+    font-size: 0.88rem;
+  }
+
+  .kuaili-cost-callout p {
+    margin: 6px 0 0;
+    font-size: 0.88rem;
+    color: var(--ink-on-dark);
+    line-height: 1.65;
+  }
+
+  .kuaili-specs {
+    margin: 0 0 18px;
+    display: grid;
+    gap: 10px;
+    padding: 16px;
+    border-radius: var(--radius-sm);
+    background: rgba(255, 255, 255, 0.025);
+    border: 1px solid var(--border-dark);
+  }
+
+  .kuaili-specs div {
+    display: grid;
+    grid-template-columns: 78px 1fr;
+    gap: 10px;
+    font-size: 0.88rem;
+  }
+
+  .kuaili-specs dt {
+    color: var(--gold-champagne);
+    font-weight: 500;
+  }
+
+  .kuaili-specs dd {
+    margin: 0;
+    color: var(--ink-on-dark);
+  }
+
+  .kuaili-notes {
+    margin-bottom: 20px;
+    padding: 14px 16px;
+    border-left: 2px solid var(--gold-bronze);
+    background: rgba(156, 117, 68, 0.08);
+  }
+
+  .notes-title {
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--gold-highlight);
+    margin-bottom: 6px;
+  }
+
+  .kuaili-notes ul {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 0.84rem;
+    color: var(--ink-on-dark-muted);
+    display: grid;
+    gap: 4px;
+  }
+
+  .kuaili-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .coupon-copy-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 8px 14px;
+    border-radius: var(--radius-sm);
+    border: 1px dashed var(--gold-champagne);
+    background: rgba(209, 173, 114, 0.08);
+    color: var(--gold-highlight);
+    cursor: pointer;
+    font-size: 0.9rem;
+  }
+
+  .copy-feedback {
+    padding: 2px 7px;
+    border-radius: 3px;
+    background: var(--gold-champagne);
+    color: #111112;
+    font-size: 0.76rem;
+    font-weight: 600;
+  }
+
+  .kuaili-plans {
+    display: grid;
+    gap: 14px;
+  }
+
+  .kl-plan {
+    padding: 18px 20px;
+    border-radius: var(--radius-sm);
+    background: #1a1a1d;
+    border: 1px solid var(--border-dark);
+  }
+
+  .kl-plan.is-featured {
+    background: linear-gradient(145deg, #221f19 0%, #17171a 100%);
+    border: 1px solid var(--gold-champagne);
+    box-shadow: 0 0 0 1px rgba(209, 173, 114, 0.22);
+  }
+
+  .kl-plan-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 10px;
+  }
+
+  .kl-plan-name {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-size: 1.08rem;
+    font-weight: 600;
+    color: var(--bg-ivory);
+  }
+
+  .kl-badge {
+    padding: 2px 8px;
+    border-radius: 3px;
+    border: 1px solid var(--border-gold-subtle);
+    color: var(--gold-highlight);
+    font-size: 0.72rem;
+    font-weight: 500;
+  }
+
+  .kl-badge.is-gold {
+    background: var(--gold-champagne);
+    color: #111112;
+    border-color: var(--gold-champagne);
+    font-weight: 600;
+  }
+
+  .kl-plan-cycle {
+    font-size: 0.82rem;
+    color: var(--ink-on-dark-muted);
+    margin-top: 2px;
+  }
+
+  .kl-plan-price {
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+  }
+
+  .price-main {
+    font-size: 1.24rem;
+    font-weight: 600;
+    color: var(--gold-highlight);
+  }
+
+  .price-discount,
+  .price-equiv {
+    font-size: 0.78rem;
+    color: var(--gold-champagne);
+  }
+
+  .kl-plan-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    font-size: 0.83rem;
+    color: var(--ink-on-dark-muted);
+    padding-top: 10px;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .kl-plan-caution {
+    margin: 8px 0 0;
+    font-size: 0.79rem;
+    color: var(--gold-champagne);
+  }
+
+  @media (max-width: 960px) {
+    .kuaili-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .kuaili-specs div {
+      grid-template-columns: 1fr;
+      gap: 2px;
+    }
+    .kl-plan-top {
+      flex-direction: column;
+    }
+    .kl-plan-price {
+      align-items: flex-start;
+      text-align: left;
+    }
+  }
+</style>

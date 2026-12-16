@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ToolsHub from '../../components/ToolsHub.astro';
+
+const title = '八大机场套餐与网络实用计算工具 - 机场主';
+const description =
+  '提供套餐费用换算、每 GB 成本计算、流量倍率换算、月流量需求估算、带宽下载速度、大文件下载耗时、多品牌对比与网络延迟统计工具。';
+---
+
+<BaseLayout title={title} description={description} canonicalPath="/tools/">
+  <section class="surface-obsidian page-hero">
+    <div class="container-main">
+      <nav class="breadcrumb" aria-label="面包屑导航">
+        <a href="/">首页</a><span>/</span><span>实用工具</span>
+      </nav>
+      <span class="section-num">八大精密计算仪</span>
+      <h1 class="page-h1">机场套餐与网络实用工具中心</h1>
+      <p class="page-lead">统一采用十进制传输口径（1 GB = 1000 MB）与标准字节换算（1 Byte = 8 bits），所有计算均在本地浏览器实时完成。</p>
+    </div>
+  </section>
+
+  <section class="surface-deep section-band">
+    <div class="container-main">
+      <ToolsHub />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero {
+    padding-block: 44px 48px;
+    border-bottom: 1px solid var(--border-dark);
+  }
+  .breadcrumb {
+    display: flex;
+    gap: 8px;
+    font-size: 0.84rem;
+    color: var(--ink-on-dark-muted);
+    margin-bottom: 16px;
+  }
+  .page-h1 {
+    margin: 4px 0 12px;
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    color: var(--bg-ivory);
+  }
+  .page-lead {
+    margin: 0;
+    color: var(--ink-on-dark-muted);
+  }
+</style>

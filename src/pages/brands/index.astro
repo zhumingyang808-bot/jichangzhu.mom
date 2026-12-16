@@ -1,0 +1,219 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BrandMark from '../../components/BrandMark.astro';
+import Icon from '../../components/Icon.astro';
+import { BRANDS, formatCostPerGb, getLowestMonthlyPlan } from '../../data/brands';
+
+const title = '机场品牌数据库（30家品牌档案与套餐检索） - 机场主';
+const description =
+  '检索机场主收录的全部 30 家机场品牌，按付款周期、是否有优惠码与价格区间筛选，快速查看每 GB 成本与官方入口。';
+---
+
+<BaseLayout title={title} description={description} canonicalPath="/brands/">
+  <section class="surface-obsidian page-hero">
+    <div class="container-main">
+      <nav class="breadcrumb" aria-label="面包屑导航">
+        <a href="/">首页</a><span>/</span><span>品牌数据库</span>
+      </nav>
+      <span class="section-num">30 家品牌档案</span>
+      <h1 class="page-h1">机场品牌数据库</h1>
+      <p class="page-lead">支持按品牌名称、优惠码、付款周期实时筛选全部 30 家已收录品牌。</p>
+    </div>
+  </section>
+
+  <section class="surface-ivory section-band">
+    <div class="container-main">
+      <div class="db-toolbar">
+        <input
+          type="search"
+          id="db-search"
+          class="db-input"
+          placeholder="搜索品牌名或优惠码（如：快狸、kl888、V2Yun）"
+          aria-label="搜索品牌"
+        />
+        <select id="db-cycle" class="db-select" aria-label="按付款周期筛选">
+          <option value="all">全部周期</option>
+          <option value="monthly">仅看有月付套餐</option>
+          <option value="annual">仅看有年付套餐</option>
+          <option value="one_time">仅看有一次性套餐</option>
+        </select>
+        <label class="db-checkbox">
+          <input type="checkbox" id="db-coupon-only" />
+          <span>仅显示有优惠码</span>
+        </label>
+      </div>
+
+      <div class="db-grid" id="db-grid">
+        {BRANDS.map((brand) => {
+          const plan = getLowestMonthlyPlan(brand);
+          const cycles = Array.from(new Set(brand.plans.map((p) => p.cycle))).join(',');
+          return (
+            <article
+              class="db-card"
+              data-name={`${brand.name} ${brand.englishName || ''} ${brand.couponCode || ''}`.toLowerCase()}
+              data-cycles={cycles}
+              data-has-coupon={brand.couponCode ? '1' : '0'}
+            >
+              <div class="db-card-head">
+                <BrandMark brandId={brand.id} monogram={brand.monogram} tone={brand.accentTone} size="md" />
+                <div>
+                  <span class="db-rank tabular-nums">TOP {String(brand.rank).padStart(2, '0')}</span>
+                  <h2><a href={`/brands/${brand.id}/`}>{brand.name}</a></h2>
+                </div>
+              </div>
+              <p class="db-tagline">{brand.tagline}</p>
+              <div class="db-metrics tabular-nums">
+                <div><span>入门价</span><strong>{plan.priceDisplay}</strong></div>
+                <div><span>流量</span><strong>{plan.trafficDisplay}</strong></div>
+                <div><span>单GB</span><strong>{formatCostPerGb(plan.price, plan.trafficGb, plan.cycle, plan.cycle !== 'one_time' && plan.cycle !== 'custom')}</strong></div>
+                <div><span>优惠码</span><strong>{brand.couponCode || '暂无'}</strong></div>
+              </div>
+              <div class="db-actions">
+                <a href={`/brands/${brand.id}/`} class="btn-outline-dark">查看档案</a>
+                <a href={brand.affUrl} target="_blank" rel="noopener noreferrer sponsored" class="btn-dark">
+                  <span>官网</span>
+                  <Icon name="external" size={14} />
+                </a>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const search = document.getElementById('db-search') as HTMLInputElement | null;
+  const cycle = document.getElementById('db-cycle') as HTMLSelectElement | null;
+  const couponOnly = document.getElementById('db-coupon-only') as HTMLInputElement | null;
+  const cards = document.querySelectorAll<HTMLElement>('.db-card');
+
+  const applyFilter = () => {
+    const q = (search?.value || '').trim().toLowerCase();
+    const cy = cycle?.value || 'all';
+    const cp = Boolean(couponOnly?.checked);
+
+    cards.forEach((card) => {
+      const name = card.getAttribute('data-name') || '';
+      const cycles = (card.getAttribute('data-cycles') || '').split(',');
+      const hasCoupon = card.getAttribute('data-has-coupon') === '1';
+
+      const matchQ = !q || name.includes(q);
+      const matchCy = cy === 'all' || cycles.includes(cy);
+      const matchCp = !cp || hasCoupon;
+      card.style.display = matchQ && matchCy && matchCp ? '' : 'none';
+    });
+  };
+
+  search?.addEventListener('input', applyFilter);
+  cycle?.addEventListener('change', applyFilter);
+  couponOnly?.addEventListener('change', applyFilter);
+</script>
+
+<style>
+  .page-hero {
+    padding-block: 44px 48px;
+    border-bottom: 1px solid var(--border-dark);
+  }
+  .breadcrumb {
+    display: flex;
+    gap: 8px;
+    font-size: 0.84rem;
+    color: var(--ink-on-dark-muted);
+    margin-bottom: 16px;
+  }
+  .page-h1 {
+    margin: 4px 0 12px;
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    color: var(--bg-ivory);
+  }
+  .page-lead {
+    margin: 0;
+    color: var(--ink-on-dark-muted);
+  }
+  .db-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 28px;
+  }
+  .db-input,
+  .db-select {
+    min-height: 44px;
+    padding: 8px 14px;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-sm);
+    background: #fff;
+    color: var(--ink-dark);
+  }
+  .db-input {
+    flex: 1 1 260px;
+  }
+  .db-checkbox {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    font-size: 0.92rem;
+    cursor: pointer;
+  }
+  .db-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+    gap: 18px;
+  }
+  .db-card {
+    padding: 20px;
+    background: #ffffff;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .db-card-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .db-rank {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    color: var(--gold-bronze);
+  }
+  .db-card-head h2 {
+    margin: 2px 0 0;
+    font-size: 1.15rem;
+  }
+  .db-tagline {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--ink-muted);
+    flex: 1;
+  }
+  .db-metrics {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    padding: 12px;
+    background: var(--bg-ivory);
+    border-radius: var(--radius-xs);
+    font-size: 0.84rem;
+  }
+  .db-metrics div {
+    display: flex;
+    justify-content: space-between;
+  }
+  .db-metrics span {
+    color: var(--ink-muted);
+  }
+  .db-actions {
+    display: flex;
+    gap: 10px;
+  }
+  .db-actions a {
+    flex: 1;
+  }
+</style>

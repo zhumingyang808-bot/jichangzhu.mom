@@ -1,0 +1,174 @@
+---
+import Icon from './Icon.astro';
+
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="site-footer surface-obsidian">
+  <div class="container-main footer-grid">
+    <div class="footer-col">
+      <a href="/" class="footer-brand">
+        <span class="footer-crown">
+          <Icon name="crown" size={18} />
+        </span>
+        <span>机场主</span>
+      </a>
+      <p class="footer-slogan">好机场，经得起比较。</p>
+      <p class="footer-desc">
+        机场主提供机场推荐、套餐费用比较、品牌评测与网络知识，帮助用户了解不同服务的价格、流量及长期使用条件。
+      </p>
+    </div>
+
+    <div class="footer-col">
+      <h2 class="footer-heading">推荐与评测</h2>
+      <ul class="footer-links">
+        <li><a href="/rankings/">机场排行榜</a></li>
+        <li><a href="/reviews/">品牌评测</a></li>
+        <li><a href="/brands/">机场品牌库</a></li>
+        <li><a href="/pricing/">套餐价格</a></li>
+        <li><a href="/compare/">品牌对比</a></li>
+        <li><a href="/coupons/">优惠码查询</a></li>
+        <li><a href="/recommend/">年度选购指南</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h2 class="footer-heading">知识与工具</h2>
+      <ul class="footer-links">
+        <li><a href="/clients/">软件指南</a></li>
+        <li><a href="/knowledge/">网络百科</a></li>
+        <li><a href="/ai-streaming/">AI与影音</a></li>
+        <li><a href="/stability/">网络稳定性</a></li>
+        <li><a href="/troubleshooting/">故障排查</a></li>
+        <li><a href="/tools/">实用工具</a></li>
+        <li><a href="/articles/">全部文章</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="container-main footer-bottom">
+    <p>© {currentYear} 机场主 · 好机场，经得起比较。</p>
+    <div class="footer-bottom-links">
+      <a href="/about/">关于本站</a>
+      <a href="/privacy/">隐私政策</a>
+      <a href="/terms/">使用条款</a>
+      <a href="/disclaimer/">免责声明</a>
+      <a href="/corrections/">信息纠错</a>
+      <a href="/changelog/">更新记录</a>
+      <a href="/sitemap/">网站地图</a>
+      <a href="/rss.xml">RSS订阅</a>
+      <a href="#top">返回顶部</a>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--border-gold-subtle);
+    padding-top: 56px;
+    padding-bottom: 32px;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr;
+    gap: 40px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid var(--border-dark);
+  }
+
+  .footer-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--bg-ivory);
+  }
+
+  .footer-crown {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 5px;
+    border: 1px solid var(--border-gold-strong);
+    color: var(--gold-highlight);
+  }
+
+  .footer-slogan {
+    margin: 12px 0 8px;
+    font-size: 0.96rem;
+    color: var(--gold-champagne);
+    font-weight: 500;
+  }
+
+  .footer-desc {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--ink-on-dark-muted);
+    line-height: 1.75;
+    max-width: 380px;
+  }
+
+  .footer-heading {
+    margin: 0 0 14px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--bg-ivory);
+  }
+
+  .footer-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 8px;
+  }
+
+  .footer-links a {
+    display: inline-block;
+    padding-block: 3px;
+    font-size: 0.88rem;
+    color: var(--ink-on-dark-muted);
+    transition: color 0.16s ease;
+  }
+
+  .footer-links a:hover {
+    color: var(--gold-highlight);
+  }
+
+  .footer-bottom {
+    padding-top: 22px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 0.82rem;
+    color: var(--ink-on-dark-muted);
+  }
+
+  .footer-bottom p {
+    margin: 0;
+  }
+
+  .footer-bottom-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .footer-bottom-links a:hover {
+    color: var(--gold-highlight);
+  }
+
+  @media (max-width: 820px) {
+    .footer-grid {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+  }
+</style>

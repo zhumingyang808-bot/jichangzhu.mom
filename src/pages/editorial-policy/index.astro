@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const title = '编辑准则与信息纠错说明 - 机场主';
+const description = '说明机场主在价格核查、优惠码适用范围、线路表述与过期信息修正上的编辑标准。';
+---
+
+<BaseLayout title={title} description={description} canonicalPath="/editorial-policy/">
+  <section class="surface-obsidian page-hero">
+    <div class="container-main">
+      <nav class="breadcrumb"><a href="/">首页</a><span>/</span><span>编辑与纠错说明</span></nav>
+      <h1 class="page-h1">编辑准则与信息纠错说明</h1>
+    </div>
+  </section>
+  <section class="surface-ivory section-band">
+    <div class="container-main policy-prose">
+      <h2>一、事实表述边界</h2>
+      <p>机场主不虚构测速截图、用户评分、评论数量或未来价格预测。所有价格与流量数据均区分月付、年付与一次性计费周期；对于存在多种计费表述或未明确公布流量的套餐，均在页面中明确提醒用户下单前在官网结算页面核实。</p>
+      <h2>二、优惠码与折扣规则</h2>
+      <p>部分优惠码仅适用于特定周期套餐或新用户首单。对未明确适用范围的一次性流量包或定制 IP 产品，本站不直接代为计算折后价，以免造成结算金额误解。</p>
+      <h2>三、纠错与更新</h2>
+      <p>当服务商调整套餐额度、停用优惠码或变更协议支持时，本站将在核实后同步更新对应品牌档案、对比表与评测页面，并在 <a href="/changelog/">资料变动记录</a> 中保留修改摘要。</p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero { padding-block: 44px 40px; border-bottom: 1px solid var(--border-dark); }
+  .breadcrumb { display: flex; gap: 8px; font-size: 0.84rem; color: var(--ink-on-dark-muted); margin-bottom: 12px; }
+  .page-h1 { margin: 0; font-size: clamp(1.7rem, 3vw, 2.3rem); color: var(--bg-ivory); }
+  .policy-prose { max-width: 780px; font-size: 1.02rem; line-height: 1.85; }
+  .policy-prose h2 { margin: 1.8em 0 0.6em; font-size: 1.25rem; }
+  .policy-prose h2:first-child { margin-top: 0; }
+  .policy-prose a { color: var(--gold-bronze); text-decoration: underline; }
+</style>

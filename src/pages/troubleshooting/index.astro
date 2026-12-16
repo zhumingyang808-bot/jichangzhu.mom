@@ -1,0 +1,45 @@
+---
+import TopicHubLayout from '../../components/TopicHubLayout.astro';
+---
+
+<TopicHubLayout
+  title="机场故障排查与本地网络修复中心 - 机场主"
+  description="系统解决订阅更新 403/超时、全节点 Timeout、TUN 模式失败、终端 Git/npm 不走代理、流量异常消耗与家庭 Wi-Fi 冲突。"
+  canonicalPath="/troubleshooting/"
+  sectionBadge="问题排查中心"
+  h1="机场连接异常与本地故障排查"
+  intro="多数“节点突然全部失效”或“订阅更新失败”源于本地系统时间偏差、端口占用、TUN 权限或路由器 DNS 环路。按排查顺序逐步定位可快速恢复。"
+  articleSlugs={[
+    'subscription-update-403-timeout-fix',
+    'nodes-all-timeout-checklist',
+    'high-latency-and-packet-loss-fix',
+    'browser-proxy-conflict-and-extension',
+    'tun-mode-fail-on-windows-macos',
+    'mobile-cellular-vs-wifi-proxy-issue',
+    'terminal-git-npm-proxy-not-working',
+    'traffic-drained-unexpectedly-audit',
+    'evening-8-to-11-congestion-logging',
+    'low-ping-slow-download-reasons',
+    'home-wifi-router-isp-impact',
+  ]}
+  toolLinks={[
+    { label: '网络稳定性记录仪', href: '/tools/' },
+    { label: '设备与客户端指南', href: '/clients/' },
+  ]}
+  faqs={[
+    {
+      q: '全部节点突然显示 Timeout 超时，最先检查什么？',
+      a: '优先检查本机系统时间与时区是否准确（误差超过 60 秒会导致加密协议握手失败），其次核对本地代理端口是否被其他软件占用或防火墙拦截。',
+    },
+    {
+      q: '订阅更新返回 403 Forbidden 怎么处理？',
+      a: '先关闭客户端当前的系统代理避免请求走入失效环路，再尝试更换客户端内置 User-Agent 或在浏览器直接访问官网重新复制最新订阅地址。',
+    },
+  ]}
+  relatedHubs={[
+    { label: '设备与客户端指南', href: '/clients/' },
+    { label: '网络稳定性专题', href: '/stability/' },
+    { label: '网络百科知识库', href: '/knowledge/' },
+    { label: '长期风险控制', href: '/risk/' },
+  ]}
+/>

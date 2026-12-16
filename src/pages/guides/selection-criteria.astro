@@ -1,0 +1,58 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const title = '机场选择标准九维度解析 - 机场主';
+const description = '围绕价格、线路、流量、设备、倍率、稳定性、续费条件、长期成本与服务条款九个维度，建立可核查的机场选购标准。';
+
+const dimensions = [
+  { name: '01 价格门槛', desc: '区分入门月付、年付折合月均与一次性总价，不把未含折扣的原价与限时促销混算。' },
+  { name: '02 线路架构', desc: '识别 IEPL 专线、IPLC 专线与普通公网中转在晚高峰跨境拥堵与延迟抖动上的差异。' },
+  { name: '03 流量口径', desc: '核对月度重置周期（如每 30 天刷新）、总流量上限及一次性不限时流量的清零规则。' },
+  { name: '04 设备限制', desc: '确认同时在线设备数量限制，多终端或路由器用户应优先关注明确不限设备数量的服务。' },
+  { name: '05 倍率政策', desc: '1 倍倍率与 2 倍倍率在同等账面流量下可用额度差一倍，选型前须核对主力节点倍率。' },
+  { name: '06 稳定性', desc: '关注晚高峰时段波动、跨网三网优化及节点冗余切换能力，避免单点失联。' },
+  { name: '07 续费条件', desc: '核实优惠码是否仅限首单、老用户续费是否恢复原价以及长期周期折扣的叠加规则。' },
+  { name: '08 长期成本', desc: '结合自身月均消费计算全年实际支出，避免为用不完的大容量年付买单。' },
+  { name: '09 服务条款', desc: '购买前阅读设备绑定规则、审计限制、退款口径及联系方式，控制长期订阅风险。' },
+];
+---
+
+<BaseLayout title={title} description={description} canonicalPath="/guides/selection-criteria/">
+  <section class="surface-obsidian page-hero">
+    <div class="container-main">
+      <nav class="breadcrumb"><a href="/">首页</a><span>/</span><span>机场选择标准</span></nav>
+      <span class="section-num">机场主独立栏目</span>
+      <h1 class="page-h1">机场选择标准：九个核心判断维度</h1>
+      <p class="page-lead">好机场，经得起比较。以下九项标准用于帮助您在购买前快速识别套餐真实价值与潜在限制。</p>
+    </div>
+  </section>
+
+  <section class="surface-ivory section-band">
+    <div class="container-main">
+      <div class="dim-grid">
+        {dimensions.map((d) => (
+          <article class="dim-card">
+            <h2>{d.name}</h2>
+            <p>{d.desc}</p>
+          </article>
+        ))}
+      </div>
+      <div class="guide-links">
+        <a href="/articles/how-to-choose-airport-2026/" class="btn-dark">阅读完整选购长文</a>
+        <a href="/compare/" class="btn-outline-dark">前往多品牌套餐对比</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero { padding-block: 44px 48px; border-bottom: 1px solid var(--border-dark); }
+  .breadcrumb { display: flex; gap: 8px; font-size: 0.84rem; color: var(--ink-on-dark-muted); margin-bottom: 16px; }
+  .page-h1 { margin: 4px 0 12px; font-size: clamp(1.8rem, 3vw, 2.4rem); color: var(--bg-ivory); }
+  .page-lead { margin: 0; color: var(--ink-on-dark-muted); }
+  .dim-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; margin-bottom: 32px; }
+  .dim-card { padding: 22px; background: #fff; border: 1px solid var(--border-light); border-radius: var(--radius-sm); }
+  .dim-card h2 { margin: 0 0 8px; font-size: 1.12rem; color: var(--gold-bronze); }
+  .dim-card p { margin: 0; font-size: 0.92rem; color: var(--ink-muted); line-height: 1.7; }
+  .guide-links { display: flex; flex-wrap: wrap; gap: 12px; }
+</style>

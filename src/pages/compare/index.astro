@@ -1,0 +1,216 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { BRANDS, formatCostPerGb, getLowestMonthlyPlan } from '../../data/brands';
+
+const title = '多品牌机场套餐自由对比台 - 机场主';
+const description = '自由选择最多 4 家机场品牌，横向对比入门价格、付款周期、包含流量、每 GB 成本、协议线路与优惠码。';
+
+const compareData = BRANDS.map((b) => {
+  const p = getLowestMonthlyPlan(b);
+  return {
+    id: b.id,
+    rank: b.rank,
+    name: b.name,
+    affUrl: b.affUrl,
+    coupon: b.couponCode || '暂无',
+    protocol: b.protocol,
+    lineSummary: b.lineSummary,
+    devicePolicy: b.devicePolicy,
+    planName: p.name,
+    priceDisplay: p.priceDisplay,
+    cycleLabel: p.cycleLabel,
+    trafficDisplay: p.trafficDisplay,
+    costPerGb: formatCostPerGb(p.price, p.trafficGb, p.cycle, p.cycle !== 'one_time' && p.cycle !== 'custom'),
+    plansCount: b.plans.length,
+  };
+});
+---
+
+<BaseLayout title={title} description={description} canonicalPath="/compare/">
+  <section class="surface-obsidian page-hero">
+    <div class="container-main">
+      <nav class="breadcrumb" aria-label="面包屑导航">
+        <a href="/">首页</a><span>/</span><span>套餐对比台</span>
+      </nav>
+      <span class="section-num">自由横向比较</span>
+      <h1 class="page-h1">多品牌机场套餐自由对比</h1>
+      <p class="page-lead">从已收录的 30 家品牌中任选 2–4 家，实时对比入门价格、流量额度、每 GB 成本、优惠码与设备限制。</p>
+    </div>
+  </section>
+
+  <section class="surface-ivory section-band">
+    <div class="container-main">
+      <div class="cmp-selectors">
+        {[0, 1, 2, 3].map((slot) => (
+          <label class="cmp-select-wrap">
+            <span>对比位 {slot + 1}</span>
+            <select class="cmp-select" data-cmp-slot={slot}>
+              <option value="">（不选择）</option>
+              {compareData.map((b, idx) => (
+                <option value={b.id} selected={idx === slot}>{String(b.rank).padStart(2, '0')} {b.name} ({b.priceDisplay})</option>
+              ))}
+            </select>
+          </label>
+        ))}
+      </div>
+
+      <div class="table-scroll">
+        <table class="cmp-table" id="cmp-table">
+          <thead>
+            <tr id="cmp-head"></tr>
+          </thead>
+          <tbody id="cmp-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script define:vars={{ compareData }}>
+  const selects = Array.from(document.querySelectorAll('[data-cmp-slot]'));
+  const headRow = document.getElementById('cmp-head');
+  const bodyEl = document.getElementById('cmp-body');
+
+  // Read ?brands=a,b,c from URL
+  const params = new URLSearchParams(window.location.search);
+  const urlBrands = (params.get('brands') || '')
+    .split(',')
+    .map((s) => s.trim())
+    .filter(Boolean);
+
+  if (urlBrands.length > 0) {
+    selects.forEach((sel, idx) => {
+      if (urlBrands[idx] && compareData.some((b) => b.id === urlBrands[idx])) {
+        sel.value = urlBrands[idx];
+      } else if (idx >= urlBrands.length) {
+        sel.value = '';
+      }
+    });
+  }
+
+  const render = () => {
+    const selected = selects
+      .map((s) => compareData.find((b) => b.id === s.value))
+      .filter(Boolean);
+
+    if (!headRow || !bodyEl) return;
+    if (selected.length === 0) {
+      headRow.innerHTML = '<th>对比项目</th><th>请至少选择一个品牌</th>';
+      bodyEl.innerHTML = '';
+      return;
+    }
+
+    headRow.innerHTML =
+      '<th>对比维度</th>' +
+      selected
+        .map(
+          (b) =>
+            `<th><a href="/brands/${b.id}/" class="cmp-head-link">${String(b.rank).padStart(2, '0')} ${b.name}</a></th>`
+        )
+        .join('');
+
+    const rows = [
+      ['入门套餐', (b) => b.planName],
+      ['入门价格', (b) => `<strong>${b.priceDisplay}</strong>`],
+      ['付款周期', (b) => b.cycleLabel],
+      ['包含流量', (b) => b.trafficDisplay],
+      ['每 GB 成本', (b) => b.costPerGb],
+      ['优惠码', (b) => b.coupon],
+      ['协议支持', (b) => b.protocol],
+      ['线路说明', (b) => b.lineSummary],
+      ['设备政策', (b) => b.devicePolicy],
+      ['已收录套餐数', (b) => `${b.plansCount} 款`],
+      ['官方入口', (b) => `<a href="${b.affUrl}" target="_blank" rel="noopener noreferrer sponsored" class="cmp-go">前往官网 →</a>`],
+    ];
+
+    bodyEl.innerHTML = rows
+      .map(
+        ([label, fn]) =>
+          `<tr><th>${label}</th>${selected.map((b) => `<td class="tabular-nums">${fn(b)}</td>`).join('')}</tr>`
+      )
+      .join('');
+  };
+
+  selects.forEach((s) => s.addEventListener('change', render));
+  render();
+</script>
+
+<style>
+  .page-hero {
+    padding-block: 44px 48px;
+    border-bottom: 1px solid var(--border-dark);
+  }
+  .breadcrumb {
+    display: flex;
+    gap: 8px;
+    font-size: 0.84rem;
+    color: var(--ink-on-dark-muted);
+    margin-bottom: 16px;
+  }
+  .page-h1 {
+    margin: 4px 0 12px;
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    color: var(--bg-ivory);
+  }
+  .page-lead {
+    margin: 0;
+    color: var(--ink-on-dark-muted);
+  }
+  .cmp-selectors {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+  .cmp-select-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 0.84rem;
+    color: var(--ink-muted);
+  }
+  .cmp-select {
+    min-height: 44px;
+    padding: 8px 12px;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-sm);
+    background: #fff;
+  }
+  .cmp-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border: 1px solid var(--border-light);
+    font-size: 0.92rem;
+  }
+  .cmp-table th,
+  .cmp-table td {
+    padding: 13px 16px;
+    border-bottom: 1px solid var(--border-light);
+    text-align: left;
+  }
+  .cmp-table thead th {
+    background: #141416;
+    color: var(--gold-highlight);
+  }
+  .cmp-table tbody th {
+    width: 140px;
+    background: var(--bg-ivory);
+    color: var(--ink-muted);
+    font-weight: 500;
+  }
+  :global(.cmp-go) {
+    color: var(--gold-bronze);
+    font-weight: 600;
+  }
+  @media (max-width: 900px) {
+    .cmp-selectors {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (max-width: 540px) {
+    .cmp-selectors {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

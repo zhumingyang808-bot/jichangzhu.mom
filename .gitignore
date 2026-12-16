@@ -1,0 +1,15 @@
+node_modules/
+dist/
+dist-prod/
+.astro/
+.env
+.env.*
+!.env.example
+reports/
+*.log
+.cache/
+coverage/
+*.private.*
+NEXT_TASK.md
+Thumbs.db
+.DS_Store

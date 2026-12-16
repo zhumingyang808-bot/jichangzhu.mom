@@ -1,0 +1,40 @@
+---
+import TopicHubLayout from '../../components/TopicHubLayout.astro';
+---
+
+<TopicHubLayout
+  title="机场网络稳定性评估与晚高峰分析专题 - 机场主"
+  description="解析晚高峰跨境拥堵成因、移动/电信/联通三网差异、七天网络记录评估方法与低延迟慢下载原因。"
+  canonicalPath="/stability/"
+  sectionBadge="网络稳定性专题"
+  h1="机场网络稳定性评估与记录方法"
+  intro="一次测速不能代表长期稳定性。本专题整理晚高峰 20:00–23:00 的变化规律、三网差异原因，以及可复用的七天本地记录评估表。"
+  articleSlugs={[
+    'evening-peak-stability-analysis',
+    'seven-day-network-log-evaluation',
+    'mobile-telecom-unicom-experience-diff',
+    'evening-8-to-11-congestion-logging',
+    'low-ping-slow-download-reasons',
+    'bgp-anycast-and-tri-carrier-routing',
+  ]}
+  toolLinks={[
+    { label: '打开网络稳定性记录仪', href: '/tools/' },
+    { label: '查看专线品牌档案', href: '/brands/kuaili/' },
+  ]}
+  faqs={[
+    {
+      q: '为什么同一家机场，电信用户和移动用户体验差距很大？',
+      a: '三大运营商的国际出口带宽、海外骨干互联及中转入口接入质量不同，未做三网分别优化的入口容易在跨网传输时出现晚高峰丢包。',
+    },
+    {
+      q: '判断一家机场是否适合续费，观察几天比较合理？',
+      a: '建议连续记录 7 天，重点观察工作日与周末晚高峰（20:00–23:00）的网页首字节响应与连接中断频率，而非仅看单次测速延迟。',
+    },
+  ]}
+  relatedHubs={[
+    { label: '故障排查中心', href: '/troubleshooting/' },
+    { label: '网络百科知识库', href: '/knowledge/' },
+    { label: '长期风险控制', href: '/risk/' },
+    { label: '机场推荐专题', href: '/recommend/' },
+  ]}
+/>

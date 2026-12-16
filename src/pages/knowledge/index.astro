@@ -1,0 +1,45 @@
+---
+import TopicHubLayout from '../../components/TopicHubLayout.astro';
+---
+
+<TopicHubLayout
+  title="机场网络百科与协议线路知识库 - 机场主"
+  description="系统解释 IEPL/IPLC 专线、VLESS/Trojan/Hysteria2 协议、节点倍率、Fake-IP DNS、Mihomo 与 sing-box 内核知识。"
+  canonicalPath="/knowledge/"
+  sectionBadge="网络百科知识库"
+  h1="机场线路、协议与内核技术百科"
+  intro="从专线传输、运营商三网差异到客户端内核与 DNS 工作机制，用清晰的技术原理帮助你判断宣传参数背后的真实含义。"
+  articleSlugs={[
+    'iepl-vs-iplc-vs-relay-guide',
+    'vless-trojan-hysteria2-protocols',
+    'traffic-multiplier-explained',
+    'mihomo-vs-singbox-core-comparison',
+    'dns-leak-and-fakeip-explained',
+    'bgp-anycast-and-tri-carrier-routing',
+    'subscription-format-and-conversion',
+    'bandwidth-mbps-vs-download-mbs',
+    'static-residential-ip-vs-datacenter-ip',
+    'mobile-telecom-unicom-experience-diff',
+  ]}
+  toolLinks={[
+    { label: '流量倍率换算器', href: '/tools/' },
+    { label: '带宽与下载耗时换算', href: '/tools/' },
+    { label: '设备与客户端指南', href: '/clients/' },
+  ]}
+  faqs={[
+    {
+      q: '2 倍倍率节点是如何扣除套餐流量的？',
+      a: '在 2 倍倍率节点下传输 1 GB 真实数据，服务商面板会扣除 2 GB 套餐额度；因此 120 GB 账面流量在 2 倍节点下实际只能使用 60 GB。',
+    },
+    {
+      q: '100Mbps 宽带为什么下载速度理论上限是 12.5MB/s？',
+      a: '带宽单位 Mbps 中的 b 是 bit（比特），文件大小 MB/s 中的 B 是 Byte（字节），1 Byte = 8 bits，因此 100 Mbps ÷ 8 = 12.50 MB/s。',
+    },
+  ]}
+  relatedHubs={[
+    { label: '网络稳定性专题', href: '/stability/' },
+    { label: '故障排查中心', href: '/troubleshooting/' },
+    { label: 'AI 与影音专题', href: '/ai-streaming/' },
+    { label: '客户端配置中心', href: '/clients/' },
+  ]}
+/>

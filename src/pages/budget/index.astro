@@ -1,0 +1,43 @@
+---
+import TopicHubLayout from '../../components/TopicHubLayout.astro';
+---
+
+<TopicHubLayout
+  title="机场预算分析与每GB成本研究专题 - 机场主"
+  description="针对几十GB轻度用户、200GB以上重度用户、200元年度预算与优惠码续费场景的费用测算专题。"
+  canonicalPath="/budget/"
+  sectionBadge="预算与成本分析"
+  h1="机场预算分析与消费临界点研究"
+  intro="每 GB 单价最低并不一定最省钱。结合你的实际月均消耗量、剩余流量浪费率与首单/续费价差，找到真实总支出最低的方案。"
+  articleSlugs={[
+    'low-usage-tens-of-gb-plans',
+    'high-usage-over-200gb-cost-guide',
+    'unused-traffic-annual-plan-worth-it',
+    'annual-200-yuan-budget-allocation',
+    'onetime-pack-vs-periodic-breakeven',
+    'first-order-discount-vs-renewal-price',
+    'low-cost-per-gb-trap-for-light-users',
+    'cost-per-gb-trap-and-multiplier',
+    'heavy-traffic-300gb-to-1tb-plans',
+  ]}
+  toolLinks={[
+    { label: '每 GB 成本计算器', href: '/tools/' },
+    { label: '月付年付成本研究', href: '/guides/cost-research/' },
+  ]}
+  faqs={[
+    {
+      q: '每月只用二三十 GB，买大流量低单价套餐划算吗？',
+      a: '不划算。月付剩余流量月底清零，轻度用户应优先关注绝对月费或年付总价（如 ¥89–¥120/年轻量档或一次性 100 GB 流量包），而不是每 GB 理论单价。',
+    },
+    {
+      q: '每年 200 元预算怎么分配最稳妥？',
+      a: '可将约 100–120 元分配给轻量年付主力（如光年梯 ¥89/年或暮光加速 ¥109/年），其余约 80–100 元配置一份一次性不限时备用流量包（如快狸狸王 100G ¥99）以防主线路波动。',
+    },
+  ]}
+  relatedHubs={[
+    { label: '套餐价格查询', href: '/pricing/' },
+    { label: '机场推荐专题', href: '/recommend/' },
+    { label: '品牌评测中心', href: '/reviews/' },
+    { label: '长期风险控制', href: '/risk/' },
+  ]}
+/>

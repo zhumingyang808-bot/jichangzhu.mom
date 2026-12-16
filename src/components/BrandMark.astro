@@ -1,0 +1,143 @@
+---
+export interface Props {
+  brandId?: string;
+  monogram: string;
+  tone?: 'gold' | 'bronze' | 'ivory';
+  size?: 'sm' | 'md' | 'lg';
+}
+
+const { brandId = '', monogram, tone = 'gold', size = 'md' } = Astro.props;
+
+const isTopSixLogo = ['kuaili', 'jilianyun', 'guangnianti', 'dalaoyun', 'guangsuyun', 'muguang'].includes(brandId);
+
+// Deterministic geometric shape index (0-5) for the remaining 24 brands
+let hash = 0;
+for (let i = 0; i < brandId.length; i++) {
+  hash = (hash * 31 + brandId.charCodeAt(i)) % 6;
+}
+---
+
+<span class={`brand-mark tone-${tone} size-${size}`} aria-hidden="true">
+  {brandId === 'kuaili' && (
+    <svg class="brand-svg" viewBox="0 0 40 40" fill="none">
+      <path d="M9 11 L16 17.5 L20 15.5 L24 17.5 L31 11 L33 21.5 L25 30 L20 33 L15 30 L7 21.5 Z" fill="#232327" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+      <path d="M13 15.5 L16 18.5 M27 15.5 L24 18.5" stroke="#F5E1B4" stroke-width="1.3" stroke-linecap="round" />
+      <polygon points="20,26 22.5,28.5 20,31 17.5,28.5" fill="currentColor" />
+    </svg>
+  )}
+  {brandId === 'jilianyun' && (
+    <svg class="brand-svg" viewBox="0 0 40 40" fill="none">
+      <path d="M12 26h16a5 5 0 0 0 1-9.9 7 7 0 0 0-13.6-1.6A4.5 4.5 0 0 0 12 26z" stroke="currentColor" stroke-width="1.5" />
+      <path d="M14 21h12M23 18l3 3-3 3M17 24l-3-3 3-3" stroke="#F5E1B4" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+  )}
+  {brandId === 'guangnianti' && (
+    <svg class="brand-svg" viewBox="0 0 40 40" fill="none">
+      <ellipse cx="20" cy="20" rx="14" ry="6.5" transform="rotate(-24 20 20)" stroke="currentColor" stroke-width="1.3" />
+      <path d="M13 27h5v-5h5v-5h5" stroke="#F5E1B4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+      <circle cx="29" cy="12" r="1.8" fill="currentColor" />
+    </svg>
+  )}
+  {brandId === 'dalaoyun' && (
+    <svg class="brand-svg" viewBox="0 0 40 40" fill="none">
+      <path d="M20 7 31 11.5v8.2c0 6.5-4.7 11.8-11 13.3-6.3-1.5-11-6.8-11-13.3v-8.2L20 7z" stroke="currentColor" stroke-width="1.5" />
+      <path d="M14.5 22.5h11a3 3 0 0 0 .5-5.9 4.2 4.2 0 0 0-8.1-.9 2.7 2.7 0 0 0-3.4 6.8z" stroke="#F5E1B4" stroke-width="1.2" />
+    </svg>
+  )}
+  {brandId === 'guangsuyun' && (
+    <svg class="brand-svg" viewBox="0 0 40 40" fill="none">
+      <path d="M8 15h11M6 21h9M10 27h8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" opacity="0.7" />
+      <path d="M24 8 16 21h6l-2 11 10-14h-6l2-10z" stroke="#F5E1B4" stroke-width="1.4" stroke-linejoin="round" />
+    </svg>
+  )}
+  {brandId === 'muguang' && (
+    <svg class="brand-svg" viewBox="0 0 40 40" fill="none">
+      <circle cx="20" cy="21" r="7" stroke="currentColor" stroke-width="1.5" />
+      <path d="M7 24h26M11 28.5h18M15 32.5h10" stroke="#F5E1B4" stroke-width="1.3" stroke-linecap="round" />
+      <path d="M20 9v3M11.5 12.5l2 2M28.5 12.5l-2 2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
+    </svg>
+  )}
+  {!isTopSixLogo && (
+    <>
+      <svg class="brand-mark-ring" viewBox="0 0 40 40" fill="none">
+        {hash === 0 && <circle cx="20" cy="20" r="16" stroke="currentColor" stroke-width="1.2" opacity="0.55" />}
+        {hash === 1 && <polygon points="20,3 37,20 20,37 3,20" stroke="currentColor" stroke-width="1.2" opacity="0.55" />}
+        {hash === 2 && <rect x="5" y="5" width="30" height="30" rx="7" stroke="currentColor" stroke-width="1.2" opacity="0.55" />}
+        {hash === 3 && <polygon points="20,3 35,11.5 35,28.5 20,37 5,28.5 5,11.5" stroke="currentColor" stroke-width="1.2" opacity="0.55" />}
+        {hash === 4 && (
+          <>
+            <circle cx="20" cy="20" r="16" stroke="currentColor" stroke-width="1" stroke-dasharray="4 3" opacity="0.55" />
+            <circle cx="20" cy="20" r="12" stroke="currentColor" stroke-width="0.8" opacity="0.35" />
+          </>
+        )}
+        {hash === 5 && <polygon points="20,4 36,33 4,33" stroke="currentColor" stroke-width="1.1" opacity="0.5" />}
+      </svg>
+      <span class="brand-mark-text">{monogram}</span>
+    </>
+  )}
+</span>
+
+<style>
+  .brand-mark {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-family: var(--font-mono);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    background: linear-gradient(145deg, #1a1a1d 0%, #0d0d0f 100%);
+    border-radius: 6px;
+  }
+
+  .size-sm {
+    width: 36px;
+    height: 36px;
+    font-size: 0.68rem;
+  }
+
+  .size-md {
+    width: 44px;
+    height: 44px;
+    font-size: 0.78rem;
+  }
+
+  .size-lg {
+    width: 58px;
+    height: 58px;
+    font-size: 0.98rem;
+  }
+
+  .tone-gold {
+    color: var(--gold-highlight);
+    border: 1px solid rgba(209, 173, 114, 0.48);
+  }
+
+  .tone-bronze {
+    color: var(--gold-champagne);
+    border: 1px solid rgba(156, 117, 68, 0.45);
+  }
+
+  .tone-ivory {
+    color: var(--ink-on-dark);
+    border: 1px solid rgba(248, 246, 241, 0.22);
+  }
+
+  .brand-svg {
+    width: 82%;
+    height: 82%;
+  }
+
+  .brand-mark-ring {
+    position: absolute;
+    inset: 2px;
+    width: calc(100% - 4px);
+    height: calc(100% - 4px);
+  }
+
+  .brand-mark-text {
+    position: relative;
+    z-index: 1;
+  }
+</style>

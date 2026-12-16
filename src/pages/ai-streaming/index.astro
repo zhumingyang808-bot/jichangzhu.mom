@@ -1,0 +1,41 @@
+---
+import TopicHubLayout from '../../components/TopicHubLayout.astro';
+---
+
+<TopicHubLayout
+  title="AI 工具与流媒体网络配置及流量预算专题 - 机场主"
+  description="覆盖 ChatGPT、Claude、Gemini、AI IDE、Netflix 4K、Disney+ 与 TikTok 的地区规则、静态住宅 IP 边界及每月流量核算。"
+  canonicalPath="/ai-streaming/"
+  sectionBadge="AI 与影音专题"
+  h1="AI 工具、流媒体与远程办公网络专题"
+  intro="AI 对话与高频开发工具看重出口 IP 一致性，4K 流媒体与云盘同步则直接决定月度流量预算。本专题拆解不同场景的分流策略与流量开销。"
+  articleSlugs={[
+    'chatgpt-claude-gemini-network-rules',
+    'netflix-disney-unlock-and-4k-traffic',
+    'tiktok-cross-border-ip-requirements',
+    'developer-remote-work-ai-ide-proxy',
+    'daily-ai-chat-and-web-traffic-usage',
+    '1080p-vs-4k-streaming-monthly-budget',
+    'remote-meeting-cloud-sync-ai-bandwidth',
+  ]}
+  toolLinks={[
+    { label: '月流量需求估算仪', href: '/tools/' },
+    { label: '文件下载耗时计算器', href: '/tools/' },
+  ]}
+  faqs={[
+    {
+      q: '日常使用 ChatGPT 和网页办公，每月大约消耗多少流量？',
+      a: '纯文本对话、代码辅助与普通网页查阅每日通常仅消耗数百 MB，每月约 15–40 GB；若叠加频繁图生图、远程会议或大镜像拉取，则建议按 100–150 GB 以上规划。',
+    },
+    {
+      q: '4K 超清流媒体每小时大概消耗多少 GB 流量？',
+      a: '常规 4K HDR 码率约在 15–25 Mbps 之间，每小时约消耗 4.5–7 GB 流量；若每天观影 1 小时，仅影音部分每月就需要预留 135 GB 以上额度。',
+    },
+  ]}
+  relatedHubs={[
+    { label: '预算分析专题', href: '/budget/' },
+    { label: '网络百科知识库', href: '/knowledge/' },
+    { label: '设备与客户端指南', href: '/clients/' },
+    { label: '机场推荐专题', href: '/recommend/' },
+  ]}
+/>

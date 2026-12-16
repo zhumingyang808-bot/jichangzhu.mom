@@ -1,0 +1,125 @@
+---
+---
+
+<div class="crown-stage" data-crown-stage>
+  <img
+    src="/images/crown-poster.png"
+    alt="机场主黑金金属王冠展示"
+    width="800"
+    height="640"
+    class="crown-poster"
+    loading="eager"
+    decoding="async"
+  />
+  <div class="crown-canvas-host" data-crown-canvas aria-label="可交互 3D 黑钛金属王冠，支持拖动旋转查看" role="img"></div>
+  <p class="crown-hint" data-crown-hint>拖动可旋转角度</p>
+</div>
+
+<script>
+  const stage = document.querySelector<HTMLElement>('[data-crown-stage]');
+  const host = document.querySelector<HTMLElement>('[data-crown-canvas]');
+  const poster = stage?.querySelector<HTMLElement>('.crown-poster');
+  const hint = stage?.querySelector<HTMLElement>('[data-crown-hint]');
+
+  if (stage && host) {
+    let hintShown = false;
+    const triggerTransientHint = () => {
+      if (hintShown || !hint) return;
+      hintShown = true;
+      hint.classList.add('is-visible');
+      window.setTimeout(() => {
+        hint.classList.remove('is-visible');
+      }, 2200);
+    };
+
+    stage.addEventListener('pointerenter', triggerTransientHint, { once: true });
+    stage.addEventListener('pointerdown', triggerTransientHint, { once: true });
+
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isLowMemory = 'deviceMemory' in navigator && Number((navigator as unknown as { deviceMemory?: number }).deviceMemory) <= 2;
+
+    if (!prefersReduced && !isLowMemory) {
+      import('../scripts/crown-scene')
+        .then(({ mountCrownScene }) => {
+          mountCrownScene(host, () => {
+            stage.classList.add('is-3d-ready');
+            if (poster) {
+              poster.setAttribute('aria-hidden', 'true');
+            }
+          });
+        })
+        .catch(() => {
+          // Keep static poster fallback visible on WebGL error
+        });
+    }
+  }
+</script>
+
+<style>
+  .crown-stage {
+    position: relative;
+    width: 100%;
+    height: clamp(320px, 44vw, 540px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at 50% 48%, rgba(214, 180, 119, 0.14) 0%, rgba(12, 12, 13, 0) 68%);
+  }
+
+  .crown-poster {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: opacity 0.4s ease;
+  }
+
+  .crown-canvas-host {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    opacity: 0;
+    transition: opacity 0.45s ease;
+    touch-action: pan-y;
+  }
+
+  .crown-stage.is-3d-ready .crown-canvas-host {
+    opacity: 1;
+  }
+
+  .crown-stage.is-3d-ready .crown-poster {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .crown-hint {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3;
+    margin: 0;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: rgba(20, 20, 22, 0.8);
+    border: 1px solid rgba(214, 180, 119, 0.35);
+    font-size: 0.74rem;
+    color: rgba(245, 225, 180, 0.85);
+    letter-spacing: 0.04em;
+    pointer-events: none;
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .crown-hint.is-visible {
+    opacity: 1;
+  }
+
+  @media (max-width: 767px) {
+    .crown-stage {
+      height: 300px;
+    }
+  }
+</style>

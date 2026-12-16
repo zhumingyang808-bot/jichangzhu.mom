@@ -1,0 +1,42 @@
+---
+import TopicHubLayout from '../../components/TopicHubLayout.astro';
+---
+
+<TopicHubLayout
+  title="机场套餐价格查询与周期账本中心 - 机场主"
+  description="按月付、年付与一次性不限时三种计费周期查询机场套餐价格、流量额度、重置周期与优惠码。"
+  canonicalPath="/pricing/"
+  sectionBadge="套餐价格与账本"
+  h1="机场套餐价格查询与周期对照"
+  intro="整理月付、年付与一次性不限时套餐的价格梯度与真实折算口径，帮助在下单前看清首购价、续费价与每 GB 成本。"
+  articleSlugs={[
+    'airport-subscription-billing-ledger',
+    'under-20-yuan-airports-comparison',
+    'monthly-vs-annual-cost-math',
+    'one-time-traffic-packs-guide',
+    'coupon-codes-real-discount-guide',
+    'six-airports-15-to-20-yuan-comparison',
+  ]}
+  brandIds={['kuaili', 'guangsuyun', 'zhuguangyun', 'jilianyun', 'guangnianti', 'muguang', 'huanqiuti', 'edgenova']}
+  toolLinks={[
+    { label: '套餐费用换算器', href: '/tools/' },
+    { label: '优惠码查询中心', href: '/coupons/' },
+    { label: '套餐成本研究', href: '/guides/cost-research/' },
+  ]}
+  faqs={[
+    {
+      q: '15–20 元月付通常能买到多少流量？',
+      a: '在已收录品牌中，¥15–¥20/月通常覆盖 66 GB（快狸月狸）至 150 GB（逐光云），常见区间为 100–120 GB（极连云、光年梯、光速云、暮光加速等）。',
+    },
+    {
+      q: '一次性套餐为什么不按月重置？',
+      a: '一次性不限时流量包按总流量池计费，购买后一直消耗到总额度用尽为止，适合低频使用或充当备用防失联通道。',
+    },
+  ]}
+  relatedHubs={[
+    { label: '预算分析专题', href: '/budget/' },
+    { label: '品牌评测中心', href: '/reviews/' },
+    { label: '机场推荐专题', href: '/recommend/' },
+    { label: '长期风险控制', href: '/risk/' },
+  ]}
+/>

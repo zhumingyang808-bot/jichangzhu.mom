@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const title = '信息纠错与数据核对说明 - 机场主';
+const description = '说明机场主价格、流量、优惠码及客户端信息的核对与纠错流程。';
+---
+
+<BaseLayout title={title} description={description} canonicalPath="/corrections/">
+  <section class="surface-obsidian page-hero">
+    <div class="container-main">
+      <nav class="breadcrumb"><a href="/">首页</a><span>/</span><span>纠错说明</span></nav>
+      <h1 class="page-h1">信息纠错与数据核对说明</h1>
+    </div>
+  </section>
+  <section class="surface-ivory section-band">
+    <div class="container-main policy-prose">
+      <h2>一、常见纠错类型</h2>
+      <p>1. 套餐价格调整、流量额度增减或重置周期变更；2. 优惠码失效、折扣比例变化或适用套餐范围收缩；3. 品牌官网跳转地址变更或客户端兼容性变动。</p>
+      <h2>二、纠错处理原则</h2>
+      <p>收到或发现与服务商官网结算页面不一致的数据时，本站将核实后同步修正品牌档案、对比表、首页榜单及关联评测，并在 <a href="/changelog/">资料变动记录</a> 中记录变更日期与摘要。</p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero { padding-block: 44px 40px; border-bottom: 1px solid var(--border-dark); }
+  .breadcrumb { display: flex; gap: 8px; font-size: 0.84rem; color: var(--ink-on-dark-muted); margin-bottom: 12px; }
+  .page-h1 { margin: 0; font-size: clamp(1.7rem, 3vw, 2.3rem); color: var(--bg-ivory); }
+  .policy-prose { max-width: 780px; font-size: 1.02rem; line-height: 1.85; }
+  .policy-prose h2 { margin: 1.8em 0 0.6em; font-size: 1.25rem; }
+  .policy-prose h2:first-child { margin-top: 0; }
+  .policy-prose a { color: var(--gold-bronze); text-decoration: underline; }
+</style>

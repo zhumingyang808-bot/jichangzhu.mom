@@ -1,0 +1,70 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { BRANDS, formatCostPerGb, getLowestMonthlyPlan } from '../../data/brands';
+
+const title = '机场套餐成本研究：月付、年付与一次性储备账本 - 机场主';
+const description = '统一核算月付与年付真实差价、每 GB 流量成本、优惠前后价格及不同倍率下的实际可用流量。';
+
+const rankedByCost = BRANDS.map((b) => ({ brand: b, plan: getLowestMonthlyPlan(b) }))
+  .filter((x) => x.plan.trafficGb !== null && x.plan.cycle === 'monthly')
+  .sort((a, b) => a.plan.price / a.plan.trafficGb! - b.plan.price / b.plan.trafficGb!);
+---
+
+<BaseLayout title={title} description={description} canonicalPath="/guides/cost-research/">
+  <section class="surface-obsidian page-hero">
+    <div class="container-main">
+      <nav class="breadcrumb"><a href="/">首页</a><span>/</span><span>套餐成本研究</span></nav>
+      <span class="section-num">机场主成本账本</span>
+      <h1 class="page-h1">机场套餐成本研究</h1>
+      <p class="page-lead">仅对明确公布流量额度的月付套餐进行单 GB 成本排序；流量暂未公布的套餐不参与成本排名。</p>
+    </div>
+  </section>
+
+  <section class="surface-ivory section-band">
+    <div class="container-main">
+      <h2>月付入门套餐单 GB 成本对照</h2>
+      <div class="table-scroll">
+        <table class="cost-table tabular-nums">
+          <thead>
+            <tr>
+              <th>品牌</th>
+              <th>套餐名称</th>
+              <th>月付价格</th>
+              <th>月度流量</th>
+              <th>每 GB 成本</th>
+              <th>年付累计（12个月）</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rankedByCost.map(({ brand, plan }) => (
+              <tr>
+                <td><a href={`/brands/${brand.id}/`}><strong>{brand.name}</strong></a></td>
+                <td>{plan.name}</td>
+                <td>{plan.priceDisplay}</td>
+                <td>{plan.trafficDisplay}</td>
+                <td class="td-bronze">{formatCostPerGb(plan.price, plan.trafficGb, plan.cycle, plan.cycle !== 'one_time' && plan.cycle !== 'custom')}</td>
+                <td>¥{(plan.price * 12).toFixed(2)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <div class="research-actions">
+        <a href="/tools/" class="btn-dark">使用套餐费用与倍率计算器</a>
+        <a href="/articles/airport-subscription-billing-ledger/" class="btn-outline-dark">阅读套餐账本深度专题</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero { padding-block: 44px 48px; border-bottom: 1px solid var(--border-dark); }
+  .breadcrumb { display: flex; gap: 8px; font-size: 0.84rem; color: var(--ink-on-dark-muted); margin-bottom: 16px; }
+  .page-h1 { margin: 4px 0 12px; font-size: clamp(1.8rem, 3vw, 2.4rem); color: var(--bg-ivory); }
+  .page-lead { margin: 0; color: var(--ink-on-dark-muted); }
+  .cost-table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid var(--border-light); font-size: 0.9rem; margin-bottom: 24px; }
+  .cost-table th, .cost-table td { padding: 12px 14px; border-bottom: 1px solid var(--border-light); text-align: left; }
+  .cost-table th { background: var(--bg-ivory-soft); }
+  .td-bronze { color: var(--gold-bronze); font-weight: 600; }
+  .research-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+</style>

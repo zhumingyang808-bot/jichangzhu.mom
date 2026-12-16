@@ -1,0 +1,69 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import RankingsList from '../../components/RankingsList.astro';
+import { BRANDS } from '../../data/brands';
+
+const title = '热门机场推荐排行榜（30家品牌完整顺位） - 机场主';
+const description =
+  '2026–2027 机场主收录的 30 家机场品牌完整排行榜，依次展示快狸、极连云、光年梯、大佬云、光速云、暮光加速等品牌的入门价格、流量额度、每 GB 成本与优惠码。';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: '机场主热门机场排行榜',
+  numberOfItems: BRANDS.length,
+  itemListElement: BRANDS.map((b) => ({
+    '@type': 'ListItem',
+    position: b.rank,
+    name: b.name,
+    url: `https://jichangzhu.mom/brands/${b.id}/`,
+  })),
+};
+---
+
+<BaseLayout title={title} description={description} canonicalPath="/rankings/" jsonLd={jsonLd}>
+  <section class="surface-obsidian page-hero">
+    <div class="container-main">
+      <nav class="breadcrumb" aria-label="面包屑导航">
+        <a href="/">首页</a>
+        <span>/</span>
+        <span>机场排行榜</span>
+      </nav>
+      <span class="section-num">30 家品牌榜单</span>
+      <h1 class="page-h1">2026–2027 热门机场推荐排行榜</h1>
+      <p class="page-lead">
+        比较热门机场的入门价格、套餐流量和线路特点，查看独立评测，或选择感兴趣的品牌进行详细对比。榜单前六顺位为编辑推荐顺序。
+      </p>
+    </div>
+  </section>
+
+  <section class="surface-ivory section-band">
+    <div class="container-main">
+      <RankingsList />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero {
+    padding-block: 44px 48px;
+    border-bottom: 1px solid var(--border-dark);
+  }
+  .breadcrumb {
+    display: flex;
+    gap: 8px;
+    font-size: 0.84rem;
+    color: var(--ink-on-dark-muted);
+    margin-bottom: 16px;
+  }
+  .page-h1 {
+    margin: 4px 0 12px;
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    color: var(--bg-ivory);
+  }
+  .page-lead {
+    margin: 0;
+    color: var(--ink-on-dark-muted);
+    max-width: 720px;
+  }
+</style>

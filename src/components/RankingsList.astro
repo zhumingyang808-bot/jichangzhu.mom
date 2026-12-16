@@ -1,0 +1,282 @@
+---
+import { BRANDS, formatCostPerGb, getLowestMonthlyPlan } from '../data/brands';
+import BrandMark from './BrandMark.astro';
+import Icon from './Icon.astro';
+
+export interface Props {
+  limit?: number;
+  showAllToggle?: boolean;
+}
+
+const { limit, showAllToggle = false } = Astro.props;
+const visibleBrands = limit ? BRANDS.slice(0, limit) : BRANDS;
+---
+
+<div class="rankings-list" data-rankings-list>
+  <div class="rankings-thead" aria-hidden="true">
+    <span>排名与机场品牌</span>
+    <div class="rankings-thead-metrics">
+      <span>入门价格</span>
+      <span>套餐流量</span>
+      <span>每GB成本</span>
+      <span>优惠码</span>
+    </div>
+    <span>操作</span>
+  </div>
+
+  {visibleBrands.map((brand) => {
+    const plan = getLowestMonthlyPlan(brand);
+    const costPerGb = formatCostPerGb(
+      plan.price,
+      plan.trafficGb,
+      plan.cycle,
+      plan.cycle !== 'one_time' && plan.cycle !== 'custom'
+    );
+    return (
+      <article class={`rank-row ${brand.isTopSix ? 'is-top-six' : ''}`} data-brand-row={brand.id}>
+        <div class="rank-col-id">
+          <span class="rank-num tabular-nums">{String(brand.rank).padStart(2, '0')}</span>
+          <BrandMark brandId={brand.id} monogram={brand.monogram} tone={brand.accentTone} size="md" />
+          <div class="rank-brand-meta">
+            <div class="rank-brand-name">
+              <a href={`/brands/${brand.id}/`}>{brand.name}</a>
+              {brand.rankBadge && <span class="rank-tag">{brand.rankBadge}</span>}
+            </div>
+            <p class="rank-brand-tagline">{brand.tagline}</p>
+          </div>
+        </div>
+
+        <div class="rank-col-metrics tabular-nums">
+          <div class="metric-cell">
+            <span class="metric-label">入门价格</span>
+            <strong class="metric-val price-gold">{plan.priceDisplay}</strong>
+          </div>
+          <div class="metric-cell">
+            <span class="metric-label">套餐流量</span>
+            <strong class="metric-val">{plan.trafficDisplay}</strong>
+          </div>
+          <div class="metric-cell">
+            <span class="metric-label">每 GB 成本</span>
+            <strong class="metric-val">{costPerGb}</strong>
+          </div>
+          <div class="metric-cell">
+            <span class="metric-label">优惠码</span>
+            <strong class="metric-val">{brand.couponCode || '暂无'}</strong>
+          </div>
+        </div>
+
+        <div class="rank-col-actions">
+          <div class="rank-text-links">
+            <a href={`/brands/${brand.id}/`} class="rank-text-link">档案</a>
+            {brand.reviewSlug && (
+              <a href={`/articles/${brand.reviewSlug}/`} class="rank-text-link">评测</a>
+            )}
+            <a href={`/compare/?brands=${brand.id}`} class="rank-text-link">加入对比</a>
+          </div>
+          <a
+            href={brand.affUrl}
+            target="_blank"
+            rel="sponsored noopener noreferrer"
+            class="btn-dark rank-cta-btn"
+          >
+            <span>官网</span>
+            <Icon name="external" size={14} />
+          </a>
+        </div>
+      </article>
+    );
+  })}
+
+  {showAllToggle && (
+    <div class="rankings-more-bar">
+      <a href="/rankings/" class="btn-dark">
+        <span>查看完整 30 家品牌排行榜</span>
+        <Icon name="arrow-right" size={16} />
+      </a>
+      <a href="/brands/" class="btn-outline-dark">
+        <span>进入品牌数据库</span>
+      </a>
+    </div>
+  )}
+</div>
+
+<style>
+  .rankings-list {
+    display: grid;
+    border-top: 1px solid var(--border-light);
+  }
+
+  .rankings-thead {
+    display: grid;
+    grid-template-columns: minmax(260px, 1.35fr) minmax(280px, 1.15fr) 210px;
+    gap: 20px;
+    padding: 10px 14px;
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+    background: var(--bg-ivory-soft);
+    border-bottom: 1px solid var(--border-light);
+  }
+
+  .rankings-thead-metrics {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(66px, 1fr));
+    gap: 10px;
+  }
+
+  .rank-row {
+    display: grid;
+    grid-template-columns: minmax(260px, 1.35fr) minmax(280px, 1.15fr) 210px;
+    gap: 20px;
+    align-items: center;
+    padding: 16px 14px;
+    border-bottom: 1px solid var(--border-light);
+    background: transparent;
+    transition: background-color 0.16s ease;
+  }
+
+  .rank-row:hover {
+    background: rgba(32, 32, 32, 0.03);
+  }
+
+  .rank-row.is-top-six {
+    border-left: 3px solid var(--gold-bronze);
+  }
+
+  .rank-col-id {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+  }
+
+  .rank-num {
+    font-family: var(--font-mono);
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--gold-bronze);
+    min-width: 28px;
+  }
+
+  .rank-brand-meta {
+    min-width: 0;
+  }
+
+  .rank-brand-name {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-size: 1.06rem;
+    font-weight: 600;
+    color: var(--ink-dark);
+  }
+
+  .rank-brand-name a:hover {
+    color: var(--gold-bronze);
+  }
+
+  .rank-tag {
+    padding: 2px 7px;
+    border-radius: 3px;
+    border: 1px solid var(--gold-bronze);
+    color: var(--gold-bronze);
+    font-size: 0.72rem;
+    font-weight: 500;
+  }
+
+  .rank-brand-tagline {
+    margin: 3px 0 0;
+    font-size: 0.85rem;
+    color: var(--ink-muted);
+    line-height: 1.45;
+  }
+
+  .rank-col-metrics {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(66px, 1fr));
+    gap: 10px;
+  }
+
+  .metric-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .metric-label {
+    display: none;
+    font-size: 0.74rem;
+    color: var(--ink-muted);
+  }
+
+  .metric-val {
+    font-size: 0.92rem;
+    color: var(--ink-dark);
+    white-space: nowrap;
+  }
+
+  .price-gold {
+    color: var(--gold-bronze);
+  }
+
+  .rank-col-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+  }
+
+  .rank-text-links {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.84rem;
+    color: var(--ink-muted);
+  }
+
+  .rank-text-link {
+    padding: 6px 2px;
+    border-bottom: 1px solid transparent;
+    white-space: nowrap;
+  }
+
+  .rank-text-link:hover {
+    color: var(--gold-bronze);
+    border-bottom-color: var(--gold-bronze);
+  }
+
+  .rank-cta-btn {
+    min-height: 38px;
+    padding: 6px 14px;
+    font-size: 0.84rem;
+  }
+
+  .rankings-more-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 24px;
+  }
+
+  @media (max-width: 1080px) {
+    .rankings-thead {
+      display: none;
+    }
+    .rank-row {
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    .metric-label {
+      display: block;
+    }
+    .rank-col-actions {
+      justify-content: space-between;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .rank-col-metrics {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+</style>

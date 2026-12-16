@@ -1,0 +1,73 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { BRANDS } from '../../data/brands';
+
+const title = 'HTML 网站地图 - 机场主';
+const description = '机场主全站栏目、30 家品牌档案与 48 篇原创深度文章完整索引地图。';
+const articles = await getCollection('articles');
+---
+
+<BaseLayout title={title} description={description} canonicalPath="/sitemap/">
+  <section class="surface-obsidian page-hero">
+    <div class="container-main">
+      <nav class="breadcrumb"><a href="/">首页</a><span>/</span><span>网站地图</span></nav>
+      <h1 class="page-h1">机场主 HTML 网站地图</h1>
+    </div>
+  </section>
+
+  <section class="surface-ivory section-band">
+    <div class="container-main map-grid">
+      <div>
+        <h2>核心栏目与工具</h2>
+        <ul>
+          <li><a href="/">首页（机场推荐与深度评测）</a></li>
+          <li><a href="/rankings/">热门机场排行榜</a></li>
+          <li><a href="/brands/">30 家品牌数据库</a></li>
+          <li><a href="/compare/">多品牌套餐自由对比</a></li>
+          <li><a href="/coupons/">优惠码查询中心</a></li>
+          <li><a href="/tools/">八大实用计算工具</a></li>
+          <li><a href="/clients/">设备与客户端指南</a></li>
+          <li><a href="/articles/">48 篇原创文章目录</a></li>
+          <li><a href="/guides/selection-criteria/">机场选择标准</a></li>
+          <li><a href="/guides/cost-research/">套餐成本研究</a></li>
+          <li><a href="/changelog/">资料变动记录</a></li>
+          <li><a href="/faq/">常见问题中心</a></li>
+          <li><a href="/about/">关于与评测方法</a></li>
+          <li><a href="/editorial-policy/">编辑与纠错说明</a></li>
+          <li><a href="/privacy/">隐私政策与使用条款</a></li>
+          <li><a href="/disclaimer/">免责声明</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h2>30 家品牌档案</h2>
+        <ul>
+          {BRANDS.map((b) => (
+            <li><a href={`/brands/${b.id}/`}>TOP {String(b.rank).padStart(2, '0')} · {b.name}</a></li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <h2>全部原创文章（{articles.length} 篇）</h2>
+        <ul>
+          {articles.map((a) => (
+            <li><a href={`/articles/${a.id}/`}>{a.data.title}</a></li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero { padding-block: 44px 40px; border-bottom: 1px solid var(--border-dark); }
+  .breadcrumb { display: flex; gap: 8px; font-size: 0.84rem; color: var(--ink-on-dark-muted); margin-bottom: 12px; }
+  .page-h1 { margin: 0; font-size: clamp(1.7rem, 3vw, 2.3rem); color: var(--bg-ivory); }
+  .map-grid { display: grid; grid-template-columns: 1fr 1fr 1.4fr; gap: 32px; }
+  .map-grid h2 { margin: 0 0 14px; font-size: 1.15rem; border-bottom: 1px solid var(--border-light); padding-bottom: 8px; }
+  .map-grid ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; font-size: 0.9rem; }
+  .map-grid a:hover { color: var(--gold-bronze); }
+  @media (max-width: 900px) { .map-grid { grid-template-columns: 1fr; } }
+</style>

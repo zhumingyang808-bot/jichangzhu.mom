@@ -1,0 +1,143 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { CATEGORY_INFO, type ArticleCategory } from '../../data/articlesMeta';
+
+const title = '48篇原创深度文章与选购指南目录 - 机场主';
+const description =
+  '汇总机场主全站 48 篇原创长文，涵盖核心专题、前六品牌深度评测、预算分析、设备指南、网络百科、故障排查、AI影音与长期风险控制。';
+
+const allArticles = await getCollection('articles');
+const categories = Object.keys(CATEGORY_INFO) as ArticleCategory[];
+---
+
+<BaseLayout title={title} description={description} canonicalPath="/articles/">
+  <section class="surface-obsidian page-hero">
+    <div class="container-main">
+      <nav class="breadcrumb" aria-label="面包屑导航">
+        <a href="/">首页</a><span>/</span><span>原创文章</span>
+      </nav>
+      <span class="section-num">共收录 {allArticles.length} 篇独立长文</span>
+      <h1 class="page-h1">深度评测、技术百科与选购指南</h1>
+      <p class="page-lead">按八大内容分类整理，每篇文章均围绕具体问题给出直接结论、算账依据与操作路径。</p>
+    </div>
+  </section>
+
+  <section class="surface-ivory section-band">
+    <div class="container-main">
+      <div class="cat-tabs" role="tablist" aria-label="文章分类筛选">
+        <button type="button" class="cat-tab is-active" data-cat-filter="all">全部 ({allArticles.length})</button>
+        {categories.map((cat) => (
+          <button type="button" class="cat-tab" data-cat-filter={cat}>
+            {CATEGORY_INFO[cat].label} ({allArticles.filter((a) => a.data.category === cat).length})
+          </button>
+        ))}
+      </div>
+
+      <div class="articles-list" id="articles-list">
+        {allArticles.map((entry) => (
+          <article class="art-row" data-art-cat={entry.data.category}>
+            <div class="art-meta">
+              <span class="art-cat">{entry.data.categoryLabel}</span>
+              <span class="art-date tabular-nums">{entry.data.updatedAt}</span>
+            </div>
+            <h2><a href={`/articles/${entry.id}/`}>{entry.data.title}</a></h2>
+            <p>{entry.data.description}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const tabs = document.querySelectorAll<HTMLButtonElement>('[data-cat-filter]');
+  const rows = document.querySelectorAll<HTMLElement>('[data-art-cat]');
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const cat = tab.getAttribute('data-cat-filter') || 'all';
+      tabs.forEach((t) => t.classList.toggle('is-active', t.getAttribute('data-cat-filter') === cat));
+      rows.forEach((row) => {
+        row.style.display = cat === 'all' || row.getAttribute('data-art-cat') === cat ? '' : 'none';
+      });
+    });
+  });
+</script>
+
+<style>
+  .page-hero {
+    padding-block: 44px 48px;
+    border-bottom: 1px solid var(--border-dark);
+  }
+  .breadcrumb {
+    display: flex;
+    gap: 8px;
+    font-size: 0.84rem;
+    color: var(--ink-on-dark-muted);
+    margin-bottom: 16px;
+  }
+  .page-h1 {
+    margin: 4px 0 12px;
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    color: var(--bg-ivory);
+  }
+  .page-lead {
+    margin: 0;
+    color: var(--ink-on-dark-muted);
+  }
+  .cat-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+  .cat-tab {
+    min-height: 40px;
+    padding: 6px 14px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-light);
+    background: #fff;
+    color: var(--ink-muted);
+    cursor: pointer;
+    font-size: 0.88rem;
+  }
+  .cat-tab.is-active {
+    background: var(--ink-dark);
+    color: var(--bg-ivory);
+    border-color: var(--ink-dark);
+  }
+  .articles-list {
+    display: grid;
+    border-top: 1px solid var(--border-light);
+  }
+  .art-row {
+    padding: 20px 8px;
+    border-bottom: 1px solid var(--border-light);
+  }
+  .art-meta {
+    display: flex;
+    gap: 14px;
+    font-size: 0.82rem;
+    margin-bottom: 6px;
+  }
+  .art-cat {
+    color: var(--gold-bronze);
+    font-weight: 600;
+  }
+  .art-date {
+    color: var(--ink-muted);
+  }
+  .art-row h2 {
+    margin: 0 0 6px;
+    font-size: 1.18rem;
+  }
+  .art-row h2 a:hover {
+    color: var(--gold-bronze);
+  }
+  .art-row p {
+    margin: 0;
+    font-size: 0.92rem;
+    color: var(--ink-muted);
+    line-height: 1.65;
+  }
+</style>

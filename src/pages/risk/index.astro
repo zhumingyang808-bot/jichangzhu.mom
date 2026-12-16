@@ -1,0 +1,41 @@
+---
+import TopicHubLayout from '../../components/TopicHubLayout.astro';
+---
+
+<TopicHubLayout
+  title="机场长期订阅风险控制与条款核查专题 - 机场主"
+  description="梳理长期订阅机场时的资金敞口控制、服务条款八项隐性限制、老用户涨价应对、订阅链接防泄露与主备容灾架构。"
+  canonicalPath="/risk/"
+  sectionBadge="长期风险控制"
+  h1="长期订阅风险控制与服务条款核查"
+  intro="长期稳定使用并不等于一次性把多年预算压在单一品牌上。通过控制单次预付额度、核对服务条款并配置低成本备用通道，可显著降低断线与沉没风险。"
+  articleSlugs={[
+    'long-term-subscription-risk-control',
+    'verify-airport-terms-before-buying',
+    'protect-subscription-url-and-privacy',
+    'backup-airport-strategy-and-failover',
+    'price-adjustment-old-user-renewal-guide',
+    'eight-hidden-clauses-in-airport-tos',
+    'cheap-long-term-subscription-risks',
+  ]}
+  toolLinks={[
+    { label: '多品牌套餐对比', href: '/compare/' },
+    { label: '套餐费用换算器', href: '/tools/' },
+  ]}
+  faqs={[
+    {
+      q: '为什么推荐“主力周期订阅 + 一次性不限时备用包”？',
+      a: '主力月付或轻量年付控制单次资金风险，再配合一份 ¥99–¥147 的一次性不限时备用包（如快狸狸王 100G 或光速云 147 斯诺克），即使主线维护也能立刻切换不断线。',
+    },
+    {
+      q: '订阅链接泄露后应该立即做什么？',
+      a: '第一时间进入服务商用户后台点击“重置订阅链接/Token”，清除旧链接授权并重新在客户端导入新地址，同时检查后台在线设备列表。',
+    },
+  ]}
+  relatedHubs={[
+    { label: '机场推荐专题', href: '/recommend/' },
+    { label: '预算分析专题', href: '/budget/' },
+    { label: '网络稳定性专题', href: '/stability/' },
+    { label: '使用条款', href: '/terms/' },
+  ]}
+/>

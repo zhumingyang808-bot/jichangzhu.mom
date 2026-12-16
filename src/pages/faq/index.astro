@@ -1,0 +1,86 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const title = '机场选购与使用常见问题中心 - 机场主';
+const description = '按新手选购、费用预算、设备兼容、线路知识、网络稳定性、故障排查与长期订阅风险分类解答常见问题。';
+
+const faqGroups = [
+  {
+    group: '新手选购与费用预算',
+    items: [
+      { q: '首次购买机场建议选月付还是年付？', a: '建议先从月付入门套餐开始验证本地网络与晚高峰表现，确认稳定后再考虑年付。', link: '/articles/monthly-vs-annual-cost-math/' },
+      { q: '20 元以内有哪些高性价比月付选择？', a: '光速云 ¥17/月 110 GB、逐光云 ¥15/月 150 GB、快狸月狸 ¥15/月 66 GB、极连云 ¥18/月 100 GB 与光年梯 ¥18/月 110 GB 均在 20 元以内。', link: '/articles/under-20-yuan-airports-comparison/' },
+    ],
+  },
+  {
+    group: '设备兼容与故障排查',
+    items: [
+      { q: '订阅更新返回 403 或超时怎么处理？', a: '通常由客户端 User-Agent 被拦截、本地旧代理占用或订阅域名被临时阻断引起，可尝试关闭系统代理后更新或切换订阅 UA。', link: '/articles/subscription-update-403-timeout-fix/' },
+      { q: '为什么所有节点都显示 Timeout 超时？', a: '优先核对系统时间误差（超过 60 秒会导致 TLS/VLESS 握手失败）、本地端口冲突及防火墙放行状态。', link: '/articles/nodes-all-timeout-checklist/' },
+    ],
+  },
+  {
+    group: '线路知识与长期风险',
+    items: [
+      { q: 'IEPL 与 IPLC 专线有什么区别？', a: '两者均属于点对点内网跨境传输通道，不经过公网国际出口拥堵链路，差异主要在接入端协议封装与服务商调度成本。', link: '/articles/iepl-vs-iplc-vs-relay-guide/' },
+      { q: '如何降低长期订阅单家机场的风险？', a: '避免一次性投入过大额度的多年包，建议主力月付搭配一家一次性不限时流量包作为应急冗余。', link: '/articles/long-term-subscription-risk-control/' },
+    ],
+  },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqGroups.flatMap((g) =>
+    g.items.map((i) => ({
+      '@type': 'Question',
+      name: i.q,
+      acceptedAnswer: { '@type': 'Answer', text: i.a },
+    }))
+  ),
+};
+---
+
+<BaseLayout title={title} description={description} canonicalPath="/faq/" jsonLd={jsonLd}>
+  <section class="surface-obsidian page-hero">
+    <div class="container-main">
+      <nav class="breadcrumb"><a href="/">首页</a><span>/</span><span>常见问题中心</span></nav>
+      <span class="section-num">分类问答</span>
+      <h1 class="page-h1">机场选购与排障常见问题中心</h1>
+      <p class="page-lead">每条问答均对应站内深度文章或计算工具，方便直接查看完整背景与步骤。</p>
+    </div>
+  </section>
+
+  <section class="surface-ivory section-band">
+    <div class="container-main faq-groups">
+      {faqGroups.map((g) => (
+        <section class="faq-group">
+          <h2>{g.group}</h2>
+          <div class="faq-cards">
+            {g.items.map((item) => (
+              <article class="faq-card">
+                <h3>{item.q}</h3>
+                <p>{item.a}</p>
+                <a href={item.link}>查看对应深度文章 →</a>
+              </article>
+            ))}
+          </div>
+        </section>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero { padding-block: 44px 48px; border-bottom: 1px solid var(--border-dark); }
+  .breadcrumb { display: flex; gap: 8px; font-size: 0.84rem; color: var(--ink-on-dark-muted); margin-bottom: 16px; }
+  .page-h1 { margin: 4px 0 12px; font-size: clamp(1.8rem, 3vw, 2.4rem); color: var(--bg-ivory); }
+  .page-lead { margin: 0; color: var(--ink-on-dark-muted); }
+  .faq-groups { display: grid; gap: 36px; }
+  .faq-group h2 { margin: 0 0 16px; font-size: 1.3rem; border-bottom: 1px solid var(--border-light); padding-bottom: 8px; }
+  .faq-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 16px; }
+  .faq-card { padding: 20px; background: #fff; border: 1px solid var(--border-light); border-radius: var(--radius-sm); display: flex; flex-direction: column; gap: 8px; }
+  .faq-card h3 { margin: 0; font-size: 1.04rem; }
+  .faq-card p { margin: 0; font-size: 0.9rem; color: var(--ink-muted); line-height: 1.7; flex: 1; }
+  .faq-card a { font-size: 0.86rem; color: var(--gold-bronze); font-weight: 500; }
+</style>

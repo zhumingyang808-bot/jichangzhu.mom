@@ -1,0 +1,47 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const title = '站内搜索 - 机场主';
+const description = '搜索机场主全站品牌档案、套餐价格、优惠码、客户端指南与技术排障文章。';
+---
+
+<BaseLayout title={title} description={description} canonicalPath="/search/" noindex={true}>
+  <section class="surface-obsidian page-hero">
+    <div class="container-main">
+      <nav class="breadcrumb"><a href="/">首页</a><span>/</span><span>站内搜索</span></nav>
+      <h1 class="page-h1">全站内容搜索</h1>
+      <p class="page-lead">支持搜索中文品牌名、客户端名称、协议术语及报错关键词。</p>
+    </div>
+  </section>
+
+  <section class="surface-ivory section-band">
+    <div class="container-main search-wrap">
+      <div id="pagefind-search"></div>
+    </div>
+  </section>
+</BaseLayout>
+
+<link rel="stylesheet" href="/pagefind/pagefind-ui.css" />
+<script is:inline src="/pagefind/pagefind-ui.js"></script>
+<script is:inline>
+  window.addEventListener('DOMContentLoaded', () => {
+    if (window.PagefindUI) {
+      new window.PagefindUI({
+        element: '#pagefind-search',
+        showSubResults: true,
+        translations: {
+          placeholder: '输入关键词，如：快狸、Clash Verge、403、IEPL',
+          zero_results: '未找到与“[SEARCH_TERM]”相关的内容，请尝试更换关键词。',
+        },
+      });
+    }
+  });
+</script>
+
+<style>
+  .page-hero { padding-block: 44px 40px; border-bottom: 1px solid var(--border-dark); }
+  .breadcrumb { display: flex; gap: 8px; font-size: 0.84rem; color: var(--ink-on-dark-muted); margin-bottom: 12px; }
+  .page-h1 { margin: 0 0 8px; font-size: clamp(1.7rem, 3vw, 2.3rem); color: var(--bg-ivory); }
+  .page-lead { margin: 0; color: var(--ink-on-dark-muted); }
+  .search-wrap { max-width: 860px; }
+</style>

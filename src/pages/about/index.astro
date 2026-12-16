@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const title = '关于机场主与推荐评测方法 - 机场主';
+const description = '说明机场主（jichangzhu.mom）的编辑推荐原则、费用计算口径、推广链接说明及资料核查边界。';
+---
+
+<BaseLayout title={title} description={description} canonicalPath="/about/">
+  <section class="surface-obsidian page-hero">
+    <div class="container-main">
+      <nav class="breadcrumb"><a href="/">首页</a><span>/</span><span>关于与评测方法</span></nav>
+      <span class="section-num">透明说明</span>
+      <h1 class="page-h1">关于机场主与推荐评测方法</h1>
+      <p class="page-lead">好机场，经得起比较。本站致力于提供清晰透明的套餐价格、流量口径与使用条件对比。</p>
+    </div>
+  </section>
+
+  <section class="surface-ivory section-band">
+    <div class="container-main about-prose">
+      <h2>一、编辑推荐与排序依据</h2>
+      <p>机场主首页与排行榜中的前六顺位（快狸、极连云、光年梯、大佬云、光速云、暮光加速）为本站编辑推荐序列，其余 24 家品牌按收录顺序展示。编辑推荐综合考虑了套餐结构完整性、门槛价格、专线说明及用户常见需求匹配度，不将所有地区或运营商的短期体验包装为长期全网承诺。</p>
+
+      <h2>二、费用与流量统计口径</h2>
+      <p>全站严格区分月付、年付与一次性不限时套餐，不跨周期混排价格。年付套餐除展示实际应付年费外，同步提供按 12 个月折算的月均参考值；一次性流量包明确标注“不按月重置”。未公布具体流量额度的套餐，其每 GB 成本统一标记为“—”，不参与单位成本排行。</p>
+
+      <h2>三、推广关系与链接标注</h2>
+      <p>本站部分品牌官网入口包含推荐合作参数，所有推广性质外链均使用 <code>rel="noopener noreferrer sponsored"</code> 属性标注。推荐合作不会改变套餐原价、流量额度或限制条款的如实披露。</p>
+
+      <h2>四、纠错与更新机制</h2>
+      <p>服务商套餐价格、优惠码适用范围或节点政策可能随时间调整。如发现页面参数与官网结算页存在出入，可通过 <a href="/editorial-policy/">编辑与纠错说明</a> 了解核查原则，并查看 <a href="/changelog/">资料变动记录</a>。</p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero { padding-block: 44px 48px; border-bottom: 1px solid var(--border-dark); }
+  .breadcrumb { display: flex; gap: 8px; font-size: 0.84rem; color: var(--ink-on-dark-muted); margin-bottom: 16px; }
+  .page-h1 { margin: 4px 0 12px; font-size: clamp(1.8rem, 3vw, 2.4rem); color: var(--bg-ivory); }
+  .page-lead { margin: 0; color: var(--ink-on-dark-muted); }
+  .about-prose { max-width: 780px; font-size: 1.02rem; line-height: 1.85; }
+  .about-prose h2 { margin: 2em 0 0.6em; font-size: 1.3rem; }
+  .about-prose h2:first-child { margin-top: 0; }
+  .about-prose a { color: var(--gold-bronze); text-decoration: underline; }
+</style>

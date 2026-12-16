@@ -1,0 +1,136 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/Icon.astro';
+
+const title = '设备与代理客户端配置指南中心 - 机场主';
+const description =
+  '涵盖 Windows、macOS、iOS、Android、Linux 与 OpenWrt 旁路由的主流代理客户端安装、订阅导入与排障指南。';
+
+const platforms = [
+  {
+    os: 'Windows',
+    clients: 'Clash Verge Rev · Mihomo Party · v2rayN',
+    href: '/articles/windows-clash-verge-rev-guide/',
+    summary: '适合桌面办公与游戏环境，重点介绍订阅一键导入、系统代理切换与 TUN 虚拟网卡权限设置。',
+  },
+  {
+    os: 'macOS',
+    clients: 'Clash Verge Rev · Mihomo Party · Surge / ClashX Meta',
+    href: '/articles/macos-client-selection-and-setup/',
+    summary: '梳理 macOS 辅助工具授权、增强模式（Enhanced Mode）与终端环境变量协同方式。',
+  },
+  {
+    os: 'iOS / iPadOS',
+    clients: 'Shadowrocket · Loon · Surge',
+    href: '/articles/ios-shadowrocket-loon-surge-guide/',
+    summary: '说明外区 Apple ID 安装注意事项、订阅定时更新、分流规则集与 iCloud 同步备份。',
+  },
+  {
+    os: 'Android',
+    clients: 'Clash Meta for Android · sing-box · v2rayNG',
+    href: '/articles/android-mihomo-singbox-guide/',
+    summary: '解决后台杀进程保活、电池优化白名单、分应用代理以及 4G/5G 与 Wi-Fi 切换断流。',
+  },
+  {
+    os: 'Linux',
+    clients: 'mihomo 内核 · sing-box 服务',
+    href: '/articles/linux-cli-proxy-and-mihomo-service/',
+    summary: '通过 systemd 托管内核进程，配置 HTTP_PROXY / ALL_PROXY 与容器构建网络加速。',
+  },
+  {
+    os: 'OpenWrt 路由器',
+    clients: 'PassWall · OpenClash · ShellCrash',
+    href: '/articles/router-openwrt-side-gateway-guide/',
+    summary: '家庭旁路由与主路由架构取舍、DNS 防污染链路与低功耗硬件性能参考。',
+  },
+];
+---
+
+<BaseLayout title={title} description={description} canonicalPath="/clients/">
+  <section class="surface-obsidian page-hero">
+    <div class="container-main">
+      <nav class="breadcrumb" aria-label="面包屑导航">
+        <a href="/">首页</a><span>/</span><span>客户端指南</span>
+      </nav>
+      <span class="section-num">六大平台全覆盖</span>
+      <h1 class="page-h1">设备与代理客户端配置指南</h1>
+      <p class="page-lead">区分图形界面、底层内核（Mihomo / sing-box）与路由插件，提供可按步骤核对的本地安装与排障方案。</p>
+    </div>
+  </section>
+
+  <section class="surface-ivory section-band">
+    <div class="container-main">
+      <div class="client-list">
+        {platforms.map((p) => (
+          <article class="client-row">
+            <div class="client-os">{p.os}</div>
+            <div class="client-body">
+              <h2><a href={p.href}>{p.clients}</a></h2>
+              <p>{p.summary}</p>
+            </div>
+            <a href={p.href} class="btn-outline-dark">
+              <span>查看教程</span>
+              <Icon name="arrow-right" size={15} />
+            </a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero {
+    padding-block: 44px 48px;
+    border-bottom: 1px solid var(--border-dark);
+  }
+  .breadcrumb {
+    display: flex;
+    gap: 8px;
+    font-size: 0.84rem;
+    color: var(--ink-on-dark-muted);
+    margin-bottom: 16px;
+  }
+  .page-h1 {
+    margin: 4px 0 12px;
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    color: var(--bg-ivory);
+  }
+  .page-lead {
+    margin: 0;
+    color: var(--ink-on-dark-muted);
+  }
+  .client-list {
+    display: grid;
+    border-top: 1px solid var(--border-light);
+  }
+  .client-row {
+    display: grid;
+    grid-template-columns: 160px 1fr auto;
+    align-items: center;
+    gap: 24px;
+    padding: 24px 8px;
+    border-bottom: 1px solid var(--border-light);
+  }
+  .client-os {
+    font-family: var(--font-mono);
+    font-size: 1.08rem;
+    font-weight: 600;
+    color: var(--gold-bronze);
+  }
+  .client-body h2 {
+    margin: 0 0 6px;
+    font-size: 1.15rem;
+  }
+  .client-body p {
+    margin: 0;
+    font-size: 0.92rem;
+    color: var(--ink-muted);
+  }
+  @media (max-width: 780px) {
+    .client-row {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+  }
+</style>

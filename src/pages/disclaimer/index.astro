@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const title = '免责声明 - 机场主';
+const description = '机场主关于服务可用性、价格变动与网络环境差异的免责说明。';
+---
+
+<BaseLayout title={title} description={description} canonicalPath="/disclaimer/">
+  <section class="surface-obsidian page-hero">
+    <div class="container-main">
+      <nav class="breadcrumb"><a href="/">首页</a><span>/</span><span>免责声明</span></nav>
+      <h1 class="page-h1">免责声明</h1>
+    </div>
+  </section>
+  <section class="surface-ivory section-band">
+    <div class="container-main policy-prose">
+      <p>1. 机场主（jichangzhu.mom）整理的套餐价格、流量额度、节点覆盖与优惠码信息仅供参考，实际购买条款、计费周期与可用性请以服务商官网结算页面为准。</p>
+      <p>2. 跨境网络传输速度与延迟受本地运营商、物理距离、时段拥堵及终端设备环境影响较大，同一线路在不同地区的表现存在客观差异，任何标称带宽峰值均不构成全天候速率保证。</p>
+      <p>3. 建议用户优先选择月付或低门槛方案先行验证，控制长期预付资金敞口，并定期做好本地账号与订阅链接安全管理。</p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero { padding-block: 44px 40px; border-bottom: 1px solid var(--border-dark); }
+  .breadcrumb { display: flex; gap: 8px; font-size: 0.84rem; color: var(--ink-on-dark-muted); margin-bottom: 12px; }
+  .page-h1 { margin: 0; font-size: clamp(1.7rem, 3vw, 2.3rem); color: var(--bg-ivory); }
+  .policy-prose { max-width: 780px; font-size: 1.02rem; line-height: 1.85; }
+</style>

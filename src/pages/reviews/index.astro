@@ -1,0 +1,46 @@
+---
+import TopicHubLayout from '../../components/TopicHubLayout.astro';
+---
+
+<TopicHubLayout
+  title="重点机场品牌深度评测与横向比较中心 - 机场主"
+  description="汇总快狸、极连云、光年梯、大佬云、光速云、暮光加速等重点品牌的深度评测与同周期横向对比。"
+  canonicalPath="/reviews/"
+  sectionBadge="品牌评测与横向比较"
+  h1="重点机场品牌评测与横向比较"
+  intro="围绕前六推荐品牌的套餐结构、单 GB 成本、优惠码适用范围与适用边界，提供单品牌深度评测与双品牌横向对比。"
+  articleSlugs={[
+    'kuaili-review',
+    'jilianyun-review',
+    'guangnianti-review',
+    'dalaoyun-review',
+    'guangsuyun-review',
+    'muguang-review',
+    'kuaili-vs-jilianyun-monthly-cost',
+    'kuaili-vs-guangnianti-annual-plans',
+    'jilianyun-vs-guangsuyun-onetime-packs',
+    'muguang-vs-kuaili-monthly-comparison',
+    'guangnianti-vs-muguang-annual-100yuan',
+    'six-airports-15-to-20-yuan-comparison',
+  ]}
+  toolLinks={[
+    { label: '多品牌自由对比台', href: '/compare/' },
+    { label: '30 家品牌数据库', href: '/brands/' },
+  ]}
+  faqs={[
+    {
+      q: '快狸和极连云、光年梯之间如何按需求取舍？',
+      a: '快狸强在全节点 1 倍倍率、不限设备及多周期覆盖；极连云提供 ¥18/100GB 月付与 600GB 大容量不限时选择；光年梯则在 ¥89/年轻量档上具备很低年付总价。',
+    },
+    {
+      q: '为什么品牌横向比较要坚持同周期、同流量口径？',
+      a: '把年付折算月价与单月月付直接混排容易忽略资金占用与重置差异，只有同周期对比才能看清真实成本差距。',
+    },
+  ]}
+  relatedHubs={[
+    { label: '机场推荐专题', href: '/recommend/' },
+    { label: '套餐价格查询', href: '/pricing/' },
+    { label: '预算分析专题', href: '/budget/' },
+    { label: '优惠码查询中心', href: '/coupons/' },
+  ]}
+/>

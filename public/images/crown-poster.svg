@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 640" fill="none">
+  <defs>
+    <radialGradient id="studioGlow" cx="50%" cy="46%" r="50%">
+      <stop offset="0%" stop-color="#D1AD72" stop-opacity="0.16"/>
+      <stop offset="55%" stop-color="#1D1D1F" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#0C0C0D" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="blackTi" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2D2D31"/>
+      <stop offset="45%" stop-color="#161618"/>
+      <stop offset="100%" stop-color="#0B0B0C"/>
+    </linearGradient>
+    <linearGradient id="goldEdge" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F1DDB6"/>
+      <stop offset="50%" stop-color="#D1AD72"/>
+      <stop offset="100%" stop-color="#9C7544"/>
+    </linearGradient>
+    <linearGradient id="pedestal" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#111113"/>
+      <stop offset="50%" stop-color="#232327"/>
+      <stop offset="100%" stop-color="#111113"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="640" fill="#0C0C0D"/>
+  <circle cx="400" cy="295" r="290" fill="url(#studioGlow)"/>
+  <!-- Pedestal & Gold Ring -->
+  <ellipse cx="400" cy="492" rx="220" ry="38" fill="#080809"/>
+  <ellipse cx="400" cy="472" rx="185" ry="30" fill="url(#pedestal)" stroke="url(#goldEdge)" stroke-width="1.5" opacity="0.9"/>
+  <ellipse cx="400" cy="466" rx="164" ry="23" fill="none" stroke="#D1AD72" stroke-width="1.2" opacity="0.75"/>
+  <!-- Crown Body -->
+  <path d="M242 396 L216 238 L302 296 L338 192 L400 264 L462 192 L498 296 L584 238 L558 396 Z" fill="url(#blackTi)" stroke="url(#goldEdge)" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- Inner Obsidian Cutouts -->
+  <path d="M276 376 L262 282 L316 322 Z" fill="#09090B" stroke="#9C7544" stroke-width="1.2"/>
+  <path d="M524 376 L538 282 L484 322 Z" fill="#09090B" stroke="#9C7544" stroke-width="1.2"/>
+  <path d="M400 292 L366 364 L434 364 Z" fill="#09090B" stroke="url(#goldEdge)" stroke-width="1.4"/>
+  <!-- Crown Base Band -->
+  <rect x="234" y="394" width="332" height="30" rx="5" fill="url(#blackTi)" stroke="url(#goldEdge)" stroke-width="2"/>
+  <line x1="248" y1="409" x2="552" y2="409" stroke="#D1AD72" stroke-width="1" opacity="0.7"/>
+  <!-- Center Crest -->
+  <polygon points="400,398 414,409 400,420 386,409" fill="url(#goldEdge)"/>
+  <!-- Peak Finials -->
+  <circle cx="216" cy="233" r="6" fill="url(#goldEdge)"/>
+  <circle cx="338" cy="186" r="7" fill="url(#goldEdge)"/>
+  <circle cx="400" cy="158" r="9" fill="url(#goldEdge)"/>
+  <path d="M388 264 L400 167 L412 264 Z" fill="url(#blackTi)" stroke="url(#goldEdge)" stroke-width="2"/>
+  <circle cx="462" cy="186" r="7" fill="url(#goldEdge)"/>
+  <circle cx="584" cy="233" r="6" fill="url(#goldEdge)"/>
+</svg>

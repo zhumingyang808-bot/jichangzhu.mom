@@ -1,0 +1,351 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BrandMark from '../../components/BrandMark.astro';
+import Icon from '../../components/Icon.astro';
+import { BRANDS, formatCostPerGb, isBrandIndexable, type Brand } from '../../data/brands';
+
+export function getStaticPaths() {
+  return BRANDS.map((brand) => ({
+    params: { id: brand.id },
+    props: { brand },
+  }));
+}
+
+interface Props {
+  brand: Brand;
+}
+
+const { brand } = Astro.props;
+const indexable = isBrandIndexable(brand);
+const title = `${brand.name}机场档案、套餐价格与官网入口 - 机场主`;
+const description = `${brand.name}（${brand.englishName || brand.name}）品牌参数档案：${brand.tagline}。查看最新套餐价格、包含流量、每 GB 成本、优惠码与使用注意事项。`;
+
+const siblings = BRANDS.filter((b) => b.id !== brand.id).slice(0, 4);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: '首页', item: 'https://jichangzhu.mom/' },
+    { '@type': 'ListItem', position: 2, name: '品牌数据库', item: 'https://jichangzhu.mom/brands/' },
+    { '@type': 'ListItem', position: 3, name: brand.name, item: `https://jichangzhu.mom/brands/${brand.id}/` },
+  ],
+};
+---
+
+<BaseLayout title={title} description={description} canonicalPath={`/brands/${brand.id}/`} noindex={!indexable} jsonLd={jsonLd}>
+  <section class="surface-obsidian brand-hero">
+    <div class="container-main">
+      <nav class="breadcrumb" aria-label="面包屑导航">
+        <a href="/">首页</a><span>/</span>
+        <a href="/brands/">品牌数据库</a><span>/</span>
+        <span>{brand.name}</span>
+      </nav>
+
+      <div class="brand-hero-grid">
+        <div class="brand-hero-main">
+          <div class="brand-title-row">
+            <BrandMark brandId={brand.id} monogram={brand.monogram} tone={brand.accentTone} size="lg" />
+            <div>
+              <span class="section-num">TOP {String(brand.rank).padStart(2, '0')} · 品牌档案</span>
+              <h1 class="brand-h1">{brand.name} {brand.englishName && <small>{brand.englishName}</small>}</h1>
+            </div>
+          </div>
+          <p class="brand-tagline">{brand.tagline}</p>
+          <p class="brand-pos">{brand.positioning}</p>
+        </div>
+
+        <div class="brand-hero-cta">
+          {brand.couponCode && (
+            <button type="button" class="coupon-copy-btn" data-copy-coupon={brand.couponCode}>
+              <Icon name="copy" size={16} />
+              <span>优惠码：<strong>{brand.couponCode}</strong></span>
+              <span class="copy-feedback">复制</span>
+            </button>
+          )}
+          <a href={brand.affUrl} target="_blank" rel="noopener noreferrer sponsored" class="btn-gold">
+            <span>前往 {brand.name} 官网</span>
+            <Icon name="external" size={16} />
+          </a>
+          {brand.reviewSlug && (
+            <a href={`/articles/${brand.reviewSlug}/`} class="btn-outline-gold">
+              <span>阅读深度评测</span>
+              <Icon name="arrow-right" size={16} />
+            </a>
+          )}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="surface-ivory section-band">
+    <div class="container-main">
+      <div class="profile-grid">
+        <div class="profile-main">
+          <h2>套餐价格与每 GB 成本明细</h2>
+          <div class="table-scroll">
+            <table class="light-table">
+              <thead>
+                <tr>
+                  <th>套餐名称</th>
+                  <th>周期</th>
+                  <th>价格</th>
+                  <th>包含流量</th>
+                  <th>每 GB 成本</th>
+                  <th>核心说明</th>
+                </tr>
+              </thead>
+              <tbody class="tabular-nums">
+                {brand.plans.map((p) => (
+                  <tr>
+                    <td><strong>{p.name}</strong></td>
+                    <td>{p.cycleLabel}</td>
+                    <td class="td-bronze">
+                      {p.priceDisplay}
+                      {p.discountedPriceDisplay && <div class="sub-note">{p.discountNote} {p.discountedPriceDisplay}</div>}
+                      {p.monthlyEquivalentDisplay && <div class="sub-note">{p.monthlyEquivalentDisplay}</div>}
+                    </td>
+                    <td>{p.trafficDisplay}</td>
+                    <td>{formatCostPerGb(p.price, p.trafficGb, p.cycle, p.cycle !== 'one_time' && p.cycle !== 'custom')}</td>
+                    <td>
+                      {p.highlights.join(' · ')}
+                      {p.caution && <div class="caution-note">{p.caution}</div>}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <h2 class="mt-block">技术规格与服务策略</h2>
+          <dl class="specs-list">
+            <div><dt>支持协议</dt><dd>{brand.protocol}</dd></div>
+            <div><dt>线路架构</dt><dd>{brand.lineSummary}</dd></div>
+            <div><dt>节点覆盖</dt><dd>{brand.nodeCoverage}</dd></div>
+            <div><dt>设备限制</dt><dd>{brand.devicePolicy}</dd></div>
+            <div><dt>倍率规则</dt><dd>{brand.multiplierPolicy}</dd></div>
+            <div><dt>应用支持</dt><dd>{brand.streamingSupport}</dd></div>
+            {brand.foundedYear && <div><dt>开业年份</dt><dd>{brand.foundedYear}</dd></div>}
+          </dl>
+        </div>
+
+        <aside class="profile-side">
+          <div class="side-box">
+            <h3>适用人群</h3>
+            <ul>
+              {brand.suitableFor.map((item) => <li>{item}</li>)}
+            </ul>
+          </div>
+          <div class="side-box">
+            <h3>购买前核查提示</h3>
+            <ul>
+              {brand.purchaseNotes.map((note) => <li>{note}</li>)}
+            </ul>
+          </div>
+          <div class="side-box">
+            <h3>同库其他品牌参考</h3>
+            <ul class="sibling-links">
+              {siblings.map((s) => (
+                <li><a href={`/brands/${s.id}/`}>TOP {String(s.rank).padStart(2, '0')} · {s.name}</a></li>
+              ))}
+            </ul>
+            <a href={`/compare/?brands=${brand.id}`} class="btn-dark mt-sm">加入套餐对比台</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-copy-coupon]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const code = btn.getAttribute('data-copy-coupon') || '';
+      const fb = btn.querySelector('.copy-feedback');
+      try {
+        await navigator.clipboard.writeText(code);
+        if (fb) fb.textContent = '已复制';
+      } catch {
+        if (fb) fb.textContent = code;
+      }
+      window.setTimeout(() => {
+        if (fb) fb.textContent = '复制';
+      }, 2200);
+    });
+  });
+</script>
+
+<style>
+  .brand-hero {
+    padding-block: 40px 48px;
+    border-bottom: 1px solid var(--border-dark);
+  }
+  .breadcrumb {
+    display: flex;
+    gap: 8px;
+    font-size: 0.84rem;
+    color: var(--ink-on-dark-muted);
+    margin-bottom: 18px;
+  }
+  .brand-hero-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+  }
+  .brand-title-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 12px;
+  }
+  .brand-h1 {
+    margin: 2px 0 0;
+    font-size: clamp(1.8rem, 3vw, 2.4rem);
+    color: var(--bg-ivory);
+  }
+  .brand-h1 small {
+    font-family: var(--font-mono);
+    font-size: 1rem;
+    color: var(--gold-champagne);
+    font-weight: 400;
+  }
+  .brand-tagline {
+    margin: 0 0 6px;
+    color: var(--gold-highlight);
+    font-size: 1.05rem;
+  }
+  .brand-pos {
+    margin: 0;
+    color: var(--ink-on-dark-muted);
+    max-width: 640px;
+  }
+  .brand-hero-cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .coupon-copy-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 8px 14px;
+    border-radius: var(--radius-sm);
+    border: 1px dashed var(--gold-champagne);
+    background: rgba(209, 173, 114, 0.08);
+    color: var(--gold-highlight);
+    cursor: pointer;
+  }
+  .copy-feedback {
+    padding: 2px 6px;
+    border-radius: 3px;
+    background: var(--gold-champagne);
+    color: #111;
+    font-size: 0.76rem;
+    font-weight: 600;
+  }
+  .profile-grid {
+    display: grid;
+    grid-template-columns: 1fr 310px;
+    gap: 36px;
+    align-items: start;
+  }
+  .profile-main h2 {
+    margin: 0 0 16px;
+    font-size: 1.35rem;
+  }
+  .mt-block {
+    margin-top: 36px !important;
+  }
+  .light-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+    background: #fff;
+    border: 1px solid var(--border-light);
+  }
+  .light-table th,
+  .light-table td {
+    padding: 13px 14px;
+    border-bottom: 1px solid var(--border-light);
+    text-align: left;
+    vertical-align: top;
+  }
+  .light-table th {
+    background: var(--bg-ivory-soft);
+    font-weight: 600;
+  }
+  .td-bronze {
+    color: var(--gold-bronze);
+    font-weight: 600;
+  }
+  .sub-note {
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+    font-weight: 400;
+  }
+  .caution-note {
+    font-size: 0.8rem;
+    color: #8a5b24;
+    margin-top: 4px;
+  }
+  .specs-list {
+    margin: 0;
+    background: #fff;
+    border: 1px solid var(--border-light);
+  }
+  .specs-list div {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 14px;
+    padding: 13px 16px;
+    border-bottom: 1px solid var(--border-light);
+  }
+  .specs-list dt {
+    font-weight: 600;
+    color: var(--ink-muted);
+  }
+  .specs-list dd {
+    margin: 0;
+  }
+  .profile-side {
+    display: grid;
+    gap: 18px;
+  }
+  .side-box {
+    padding: 18px;
+    background: #fff;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-sm);
+  }
+  .side-box h3 {
+    margin: 0 0 10px;
+    font-size: 1.02rem;
+  }
+  .side-box ul {
+    margin: 0;
+    padding-left: 18px;
+    display: grid;
+    gap: 6px;
+    font-size: 0.88rem;
+    color: var(--ink-muted);
+  }
+  .sibling-links {
+    list-style: none;
+    padding-left: 0 !important;
+  }
+  .sibling-links a:hover {
+    color: var(--gold-bronze);
+  }
+  .mt-sm {
+    margin-top: 12px;
+    width: 100%;
+  }
+  @media (max-width: 960px) {
+    .profile-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

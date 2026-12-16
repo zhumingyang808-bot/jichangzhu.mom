@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const title = '页面未找到 (404) - 机场主';
+const description = '您访问的页面不存在或已迁移，请返回首页或使用站内搜索。';
+---
+
+<BaseLayout title={title} description={description} canonicalPath="/404/" noindex={true}>
+  <section class="surface-obsidian not-found">
+    <div class="container-main nf-inner">
+      <span class="section-num">404</span>
+      <h1>未找到对应页面</h1>
+      <p>您输入的地址可能已变更或不存在。您可以返回首页查看排行榜，或通过站内搜索定位所需内容。</p>
+      <div class="nf-actions">
+        <a href="/" class="btn-gold">返回首页</a>
+        <a href="/rankings/" class="btn-outline-gold">查看排行榜</a>
+        <a href="/search/" class="btn-outline-gold">站内搜索</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found {
+    padding-block: 96px;
+    min-height: 58vh;
+    display: flex;
+    align-items: center;
+  }
+  .nf-inner {
+    max-width: 620px;
+  }
+  .nf-inner h1 {
+    margin: 6px 0 12px;
+    font-size: clamp(1.9rem, 3.5vw, 2.6rem);
+    color: var(--bg-ivory);
+  }
+  .nf-inner p {
+    margin: 0 0 26px;
+    color: var(--ink-on-dark-muted);
+    line-height: 1.75;
+  }
+  .nf-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+</style>

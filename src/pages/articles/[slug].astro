@@ -1,0 +1,572 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/Icon.astro';
+import { getBrandById, formatCostPerGb } from '../../data/brands';
+
+export async function getStaticPaths() {
+  const articles = await getCollection('articles');
+  return articles.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry, allArticles: articles },
+  }));
+}
+
+const { entry, allArticles } = Astro.props;
+const { Content, headings } = await render(entry);
+
+const h2Headings = headings.filter((h) => h.depth === 2 || h.depth === 3);
+const hanMatches = (entry.body || '').match(/\p{Script=Han}/gu) || [];
+const readingMinutes = Math.max(4, Math.ceil(hanMatches.length / 450));
+
+const brand = entry.data.brandId ? getBrandById(entry.data.brandId) : undefined;
+const related = allArticles
+  .filter((a) => a.id !== entry.id && a.data.category === entry.data.category)
+  .slice(0, 4);
+
+const canonicalPath = `/articles/${entry.id}/`;
+const jsonLd: Array<Record<string, unknown>> = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: entry.data.title,
+    description: entry.data.description,
+    datePublished: entry.data.publishedAt,
+    dateModified: entry.data.updatedAt,
+    inLanguage: 'zh-CN',
+    mainEntityOfPage: `https://jichangzhu.mom${canonicalPath}`,
+    publisher: {
+      '@type': 'Organization',
+      name: '机场主',
+      url: 'https://jichangzhu.mom/',
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '首页', item: 'https://jichangzhu.mom/' },
+      { '@type': 'ListItem', position: 2, name: '原创文章', item: 'https://jichangzhu.mom/articles/' },
+      { '@type': 'ListItem', position: 3, name: entry.data.title, item: `https://jichangzhu.mom${canonicalPath}` },
+    ],
+  },
+];
+
+if (entry.data.faqs && entry.data.faqs.length > 0) {
+  jsonLd.push({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: entry.data.faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  });
+}
+---
+
+<BaseLayout
+  title={`${entry.data.title} - 机场主`}
+  description={entry.data.description}
+  canonicalPath={canonicalPath}
+  ogType="article"
+  jsonLd={jsonLd}
+>
+  <div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
+
+  <article class="surface-ivory article-shell">
+    <header class="article-header">
+      <div class="container-main article-header-inner">
+        <nav class="art-breadcrumb" aria-label="面包屑导航">
+          <a href="/">首页</a><span>/</span>
+          <a href="/articles/">原创文章</a><span>/</span>
+          <span>{entry.data.categoryLabel}</span>
+        </nav>
+
+        <div class="art-cat-line">{entry.data.categoryLabel}</div>
+        <h1 class="art-h1">{entry.data.title}</h1>
+        <p class="art-summary">{entry.data.description}</p>
+
+        <div class="art-meta-bar tabular-nums">
+          <span>发布：{entry.data.publishedAt}</span>
+          <span>更新：{entry.data.updatedAt}</span>
+          <span>预计阅读：约 {readingMinutes} 分钟</span>
+          <button type="button" class="copy-link-btn" id="copy-article-url">
+            <Icon name="copy" size={14} />
+            <span>复制本文链接</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="container-main article-layout">
+      <div class="article-prose-col">
+        {h2Headings.length > 0 && (
+          <details class="mobile-toc">
+            <summary>文章目录（点击展开）</summary>
+            <ul>
+              {h2Headings.map((h) => (
+                <li class={`toc-depth-${h.depth}`}>
+                  <a href={`#${h.slug}`}>{h.text}</a>
+                </li>
+              ))}
+            </ul>
+          </details>
+        )}
+
+        {brand && (
+          <section class="review-brand-box" aria-label="品牌核心参数表">
+            <div class="rbb-head">
+              <div>
+                <strong>{brand.name} 核心参数速览</strong>
+                <span>TOP {String(brand.rank).padStart(2, '0')} · {brand.protocol}</span>
+              </div>
+              <a href={brand.affUrl} target="_blank" rel="noopener noreferrer sponsored" class="btn-dark">
+                <span>前往官网</span>
+                <Icon name="external" size={14} />
+              </a>
+            </div>
+            <div class="table-scroll">
+              <table class="rbb-table tabular-nums">
+                <thead>
+                  <tr><th>套餐</th><th>价格</th><th>流量</th><th>每 GB 成本</th></tr>
+                </thead>
+                <tbody>
+                  {brand.plans.map((p) => (
+                    <tr>
+                      <td>{p.name}</td>
+                      <td>{p.priceDisplay}</td>
+                      <td>{p.trafficDisplay}</td>
+                      <td>{formatCostPerGb(p.price, p.trafficGb, p.cycle, p.cycle !== 'one_time' && p.cycle !== 'custom')}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            {brand.couponCode && (
+              <p class="rbb-coupon">可用优惠码：<code>{brand.couponCode}</code>（{brand.couponLabel || '以结算页实际为准'}）</p>
+            )}
+          </section>
+        )}
+
+        <div class="prose-body" id="article-prose">
+          <Content />
+        </div>
+
+        <div class="article-bottom-nav">
+          <a href="/tools/" class="btn-outline-dark">打开费用与倍率计算工具</a>
+          <a href="#top" class="btn-outline-dark">返回顶部</a>
+        </div>
+      </div>
+
+      <aside class="article-sidebar">
+        {h2Headings.length > 0 && (
+          <nav class="sidebar-card desktop-toc" aria-label="文章目录">
+            <div class="sidebar-title">本文目录</div>
+            <ul>
+              {h2Headings.map((h) => (
+                <li class={`toc-depth-${h.depth}`}>
+                  <a href={`#${h.slug}`} data-toc-link={h.slug}>{h.text}</a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
+
+        <div class="sidebar-card">
+          <div class="sidebar-title">常用工具入口</div>
+          <ul class="sidebar-links">
+            <li><a href="/tools/">套餐费用与每 GB 成本计算</a></li>
+            <li><a href="/compare/">多品牌套餐自由对比</a></li>
+            <li><a href="/rankings/">热门机场排行榜</a></li>
+            <li><a href="/coupons/">优惠码查询中心</a></li>
+          </ul>
+        </div>
+
+        {related.length > 0 && (
+          <div class="sidebar-card">
+            <div class="sidebar-title">同类推荐文章</div>
+            <ul class="sidebar-links">
+              {related.map((r) => (
+                <li><a href={`/articles/${r.id}/`}>{r.data.title}</a></li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </aside>
+    </div>
+  </article>
+</BaseLayout>
+
+<script>
+  const progressBar = document.getElementById('reading-progress');
+  const prose = document.getElementById('article-prose');
+  const updateProgress = () => {
+    if (!progressBar || !prose) return;
+    const rect = prose.getBoundingClientRect();
+    const total = prose.offsetHeight - window.innerHeight * 0.6;
+    const passed = -rect.top + window.innerHeight * 0.2;
+    const ratio = total > 0 ? Math.min(1, Math.max(0, passed / total)) : 0;
+    progressBar.style.transform = `scaleX(${ratio})`;
+  };
+  window.addEventListener('scroll', updateProgress, { passive: true });
+  updateProgress();
+
+  // Active TOC highlight
+  const tocLinks = document.querySelectorAll<HTMLAnchorElement>('[data-toc-link]');
+  if (tocLinks.length > 0 && 'IntersectionObserver' in window) {
+    const headings = Array.from(tocLinks)
+      .map((a) => document.getElementById(a.getAttribute('data-toc-link') || ''))
+      .filter(Boolean) as HTMLElement[];
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            tocLinks.forEach((l) =>
+              l.classList.toggle('is-active', l.getAttribute('data-toc-link') === e.target.id)
+            );
+          }
+        });
+      },
+      { rootMargin: '-80px 0px -70% 0px' }
+    );
+    headings.forEach((h) => io.observe(h));
+  }
+
+  // Copy link
+  const copyBtn = document.getElementById('copy-article-url');
+  copyBtn?.addEventListener('click', async () => {
+    const label = copyBtn.querySelector('span');
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      if (label) label.textContent = '链接已复制';
+    } catch {
+      if (label) label.textContent = '复制失败';
+    }
+    window.setTimeout(() => {
+      if (label) label.textContent = '复制本文链接';
+    }, 2000);
+  });
+</script>
+
+<style>
+  .reading-progress {
+    position: fixed;
+    top: var(--header-height);
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold-bronze), var(--gold-champagne));
+    transform-origin: left;
+    transform: scaleX(0);
+    z-index: 55;
+  }
+
+  .article-shell {
+    padding-bottom: 72px;
+  }
+
+  .article-header {
+    padding-block: 36px 28px;
+    border-bottom: 1px solid var(--border-light);
+    margin-bottom: 36px;
+  }
+
+  .art-breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 0.84rem;
+    color: var(--ink-muted);
+    margin-bottom: 14px;
+  }
+
+  .art-cat-line {
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--gold-bronze);
+    margin-bottom: 8px;
+  }
+
+  .art-h1 {
+    margin: 0 0 14px;
+    font-size: clamp(1.75rem, 3vw, 2.35rem);
+    line-height: 1.28;
+    color: var(--ink-dark);
+    max-width: 860px;
+  }
+
+  .art-summary {
+    margin: 0 0 18px;
+    font-size: 1.04rem;
+    color: var(--ink-muted);
+    max-width: 780px;
+    line-height: 1.75;
+  }
+
+  .art-meta-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+    font-size: 0.84rem;
+    color: var(--ink-muted);
+  }
+
+  .copy-link-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: var(--radius-xs);
+    border: 1px solid var(--border-light);
+    background: #fff;
+    color: var(--ink-dark);
+    cursor: pointer;
+    font-size: 0.82rem;
+  }
+
+  .article-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 800px) 300px;
+    gap: 44px;
+    align-items: start;
+    justify-content: space-between;
+  }
+
+  .review-brand-box {
+    margin-bottom: 28px;
+    padding: 18px 20px;
+    background: #ffffff;
+    border: 1px solid rgba(156, 117, 68, 0.35);
+    border-radius: var(--radius-sm);
+  }
+
+  .rbb-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .rbb-head div {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .rbb-head span {
+    font-size: 0.82rem;
+    color: var(--gold-bronze);
+  }
+
+  .rbb-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+  }
+
+  .rbb-table th,
+  .rbb-table td {
+    padding: 9px 10px;
+    border-bottom: 1px solid var(--border-light);
+    text-align: left;
+  }
+
+  .rbb-coupon {
+    margin: 12px 0 0;
+    font-size: 0.86rem;
+    color: var(--ink-muted);
+  }
+
+  /* Editorial Prose Typography */
+  .prose-body {
+    font-size: 17.5px;
+    line-height: 1.9;
+    color: var(--ink-dark);
+  }
+
+  .prose-body :global(h2) {
+    margin: 2.1em 0 0.7em;
+    font-size: 1.42rem;
+    font-weight: 600;
+    line-height: 1.35;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border-light);
+  }
+
+  .prose-body :global(h3) {
+    margin: 1.6em 0 0.55em;
+    font-size: 1.16rem;
+    font-weight: 600;
+    color: #2c2c30;
+  }
+
+  .prose-body :global(p) {
+    margin: 0 0 1.2em;
+  }
+
+  .prose-body :global(ul),
+  .prose-body :global(ol) {
+    margin: 0 0 1.25em;
+    padding-left: 1.4em;
+  }
+
+  .prose-body :global(li) {
+    margin-bottom: 0.45em;
+  }
+
+  .prose-body :global(blockquote) {
+    margin: 1.4em 0;
+    padding: 12px 18px;
+    border-left: 3px solid var(--gold-champagne);
+    background: rgba(209, 173, 114, 0.08);
+    color: #36363a;
+  }
+
+  .prose-body :global(table) {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.4em 0;
+    font-size: 0.92rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .prose-body :global(th),
+  .prose-body :global(td) {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border-light);
+    text-align: left;
+  }
+
+  .prose-body :global(th) {
+    background: var(--bg-ivory-soft);
+    font-weight: 600;
+  }
+
+  .prose-body :global(a) {
+    color: var(--gold-bronze);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .prose-body :global(code) {
+    font-family: var(--font-mono);
+    font-size: 0.88em;
+    padding: 2px 6px;
+    background: var(--bg-ivory-soft);
+    border-radius: 3px;
+  }
+
+  .prose-body :global(pre) {
+    padding: 14px 16px;
+    background: #141416;
+    color: #f4f1ea;
+    border-radius: var(--radius-sm);
+    overflow-x: auto;
+    font-size: 0.86rem;
+  }
+
+  .prose-body :global(pre code) {
+    background: transparent;
+    padding: 0;
+  }
+
+  .article-bottom-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 40px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border-light);
+  }
+
+  .article-sidebar {
+    position: sticky;
+    top: calc(var(--header-height) + 20px);
+    display: grid;
+    gap: 18px;
+  }
+
+  .sidebar-card {
+    padding: 18px;
+    background: #ffffff;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-sm);
+  }
+
+  .sidebar-title {
+    font-size: 0.92rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border-light);
+  }
+
+  .sidebar-card ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 8px;
+    font-size: 0.86rem;
+  }
+
+  .sidebar-card a {
+    color: var(--ink-muted);
+    line-height: 1.45;
+    display: block;
+  }
+
+  .sidebar-card a:hover,
+  .sidebar-card a.is-active {
+    color: var(--gold-bronze);
+    font-weight: 500;
+  }
+
+  .toc-depth-3 {
+    padding-left: 12px;
+    font-size: 0.82rem;
+  }
+
+  .mobile-toc {
+    display: none;
+    margin-bottom: 22px;
+    padding: 12px 16px;
+    background: #fff;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-sm);
+  }
+
+  .mobile-toc summary {
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.92rem;
+  }
+
+  .mobile-toc ul {
+    margin: 10px 0 0;
+    padding-left: 16px;
+    display: grid;
+    gap: 6px;
+    font-size: 0.86rem;
+  }
+
+  @media (max-width: 1080px) {
+    .article-layout {
+      grid-template-columns: 1fr;
+    }
+    .desktop-toc {
+      display: none;
+    }
+    .mobile-toc {
+      display: block;
+    }
+    .article-sidebar {
+      position: static;
+    }
+  }
+</style>
