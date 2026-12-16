@@ -1,11 +1,13 @@
 import { execSync } from 'node:child_process';
 import { rmSync, existsSync } from 'node:fs';
 
+const npxCmd = process.platform === 'win32' ? 'npx.cmd' : 'npx';
+
 if (existsSync('dist-prod')) {
   rmSync('dist-prod', { recursive: true, force: true });
 }
 
-execSync('npx.cmd astro build', {
+execSync(`${npxCmd} astro build`, {
   stdio: 'inherit',
   env: {
     ...process.env,
@@ -14,6 +16,6 @@ execSync('npx.cmd astro build', {
   },
 });
 
-execSync('npx.cmd pagefind --site dist-prod', {
+execSync(`${npxCmd} pagefind --site dist-prod`, {
   stdio: 'inherit',
 });

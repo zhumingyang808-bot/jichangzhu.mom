@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "astro dev --port 4321",
     "check": "astro check",
-    "build": "astro build && npx.cmd pagefind --site dist",
+    "build": "astro build && npx pagefind --site dist",
     "build:prod": "node scripts/build-prod.mjs",
     "audit": "node scripts/audit-site.mjs",
     "preview": "astro preview --port 4321"
